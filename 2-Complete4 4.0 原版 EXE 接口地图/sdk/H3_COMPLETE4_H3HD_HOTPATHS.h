@@ -46,10 +46,10 @@ constexpr uint32_t VA_AdvManager_UpdateAdvMapViewport   = 0x0040F270u; /* __this
 constexpr uint32_t VA_AdvManager_DrawBorder             = 0x0040F2F0u; /* __thiscall ret 0x00 (4-corner border DEF) */
 constexpr uint32_t VA_AdvManager_DrawWorld              = 0x0040F3F0u; /* __thiscall ret 0x14 [LIVE_PASS][REPLACE_VISUAL_SUBPATH] dual seams: DW1 0x40F478->0x40F6ED, DW2 0x40F710->0x40F769 (9 passes + border) */
 constexpr uint32_t VA_AdvManager_UpdateTileAtPos        = 0x0040F870u; /* __thiscall ret 0x04 */
-constexpr uint32_t VA_AdvManager_DrawMinimap            = 0x00412C40u; /* __thiscall ret 0x18 [EXE_VERIFIED] updates minimap [AdvMapDlg+0x4C] (NOT terrain scroll) */
+constexpr uint32_t VA_AdvManager_DrawMinimap            = 0x00412C40u; /* __thiscall ret 0x18; may call 0x004CA780 and set AdvMgr+0x38C */
 constexpr uint32_t VA_AdvManager_DrawViewport           = VA_AdvManager_DrawMinimap; /* legacy alias */
 constexpr uint32_t VA_AdvManager_DrawViewportAtCurrent  = 0x00413790u; /* __thiscall ret 0x14 */
-constexpr uint32_t VA_AdvManager_UpdateBottomRightInfo  = 0x00415DE0u; /* __thiscall ret 0x0C [EXE_VERIFIED] bottom-right info box (NOT terrain anim clock; palette anim is 9x 0x47BCD0 in 0x4ED490) */
+constexpr uint32_t VA_AdvManager_UpdateBottomRightInfo  = 0x00415DE0u; /* __thiscall ret 0x0C; expiry checks +0x39C, can clear state +0x398 */
 constexpr uint32_t VA_AdvManager_DrawAdvMapFrame        = 0x00417420u; /* __thiscall ret 0x08 */
 constexpr uint32_t VA_AdvManager_DrawActiveHeroOverlay  = 0x0047FC80u; /* __thiscall ret 0x00 [LIVE_PASS][REPLACE_VISUAL_SUBPATH] keeps 0x47FF62..0x47FFD9 frame step + horse/boat audio */
 constexpr uint32_t VA_AdvManager_ObjectVisitTransition  = 0x004ACBB0u; /* __thiscall ret 0x04 (screen/audio transition; native RNG call 0x4ACBDC -> 0x50B230; not safe to skip whole) */
@@ -219,14 +219,14 @@ constexpr uint32_t VA_AdvMgr_CenterOnTile               = 0x0040A4B0u; /* writes
 constexpr uint32_t VA_AdvMgr_MinimapClick               = 0x004196C0u; /* writes AdvMgr+0xE4/+0xE6 -> 0x412C40 -> 0x40F3F0 */
 constexpr uint32_t VA_Palette_Rotate                    = 0x0047BCD0u; /* called 9x inside 0x4ED490 (110ms/200ms water/lava/portal anim) */
 constexpr uint32_t VA_Net_PumpAndKeepalive              = 0x005546B0u; /* called by 0x4ED490 every 60ms (+0x3C) */
-constexpr uint32_t VA_DirectPlay_ReceivePump            = 0x00552B60u; /* IDirectPlay4::Receive (+0x88) -> g_NetQueue (0x69D630) */
+constexpr uint32_t VA_DirectPlay_ReceivePump            = 0x00552B60u; /* calls CDPlay +0x88; the CDPlay receiver owns the queue */
 constexpr uint32_t VA_AsyncCursorThread_Proc            = 0x00577740u; /* 41ms async cursor thread calling MouseMgr->0x50D680->0x50CD90 (NOT h3m scanner) */
 constexpr uint32_t VA_AsyncCursorThread_Start           = 0x00577790u; /* creates event 0x69FDD0 & thread 0x69FDCC */
 constexpr uint32_t VA_AsyncCursorThread_Stop            = 0x00577810u; /* SetEvent + WaitForSingleObject(INFINITE) + CloseHandle; call BEFORE teardown */
 constexpr uint32_t VA_Global_MultiplayerFlag            = 0x0069954Cu; /* gbMultiplayer (275 refs; NOT TownManager) */
 constexpr uint32_t VA_Global_AsyncCursorQuitFlag        = 0x00699608u; /* BYTE quit flag checked by 0x577740 */
 constexpr uint32_t VA_Global_MouseDrawGuard             = 0x0069CA22u; /* BYTE reentry guard checked at 0x50CDC3 */
-constexpr uint32_t VA_Global_NetQueue                   = 0x0069D630u; /* global DirectPlay receive queue */
+constexpr uint32_t VA_Global_TurnTimer                  = 0x0069D630u; /* receiver of 0x00557AF0 from 0x004ED635 */
 constexpr uint32_t VA_Global_NetSession                 = 0x0069D808u; /* DirectPlay_Session* (IDirectPlay4* at +0x2C) */
 constexpr uint32_t VA_Global_AsyncCursorThreadHandle    = 0x0069FDCCu; /* HANDLE for 0x577740 */
 constexpr uint32_t VA_Global_AsyncCursorEvent           = 0x0069FDD0u; /* HANDLE wake/stop event for 0x577740 */
@@ -240,20 +240,20 @@ constexpr uint32_t VA_ResLod_OomNullCheckSite           = 0x0055C93Fu; /* orig: 
 constexpr uint32_t VA_ResLod_TempBufLeakSite            = 0x0055C9B7u; /* [R6-3] orig: 75 13 5F 5E 33 C0 (6B); free([ebp-0x20]) via 0x0060AB30; OOM stub MUST jmp 0x0055C9BD (NEVER 0x0055C9B9) */
 constexpr uint32_t VA_CRT_callnewh                      = 0x00620F3Fu; /* invokes _pnhHeap (0x006AB800); live-verified in R4 */
 constexpr uint32_t VA_H3BaseDlg_MoveDlg_ForceNullFastPath = 0x005FF2C7u; /* orig: 75 0F -> patch: 90 90 (forces null fast-path updating only +0x18/+0x1C, ESP delta=0) */
-constexpr uint32_t VA_Combat_Draw_SkipSeam_CB1          = 0x0049448Cu; /* [R5-2 LIVE_PASS] orig: A0 C4 D7 69 00; stub clears [esi+0x13D30] if 0x69D7C4||0x69D7D4, calls 0x4ED490, jmps 0x494A74 (replaces bypassed R4 0x4944BE) */
+constexpr uint32_t VA_Combat_Draw_SkipSeam_CB1          = 0x0049448Cu; /* R5-2 research anchor; preserve state and argument writes at 0x4944A4..0x4944B4 */
 constexpr uint32_t VA_Combat_Draw_ResumeTail_CB1        = 0x00494A74u; /* preserves 0x46A4A0 gate, 0x4ED490 poll, 0x473290 sync, +0x13D30 dirty clear */
 constexpr uint32_t VA_Combat_DrawBg_SkipSeam_CB2        = 0x00493D0Eu; /* orig: 8B 96 B0 53 00 00 -> patch: E9 7C 01 00 00 90 (jmp 0x00493E8F, ESP delta=0) */
 constexpr uint32_t VA_Combat_DrawBg_ResumeTail_CB2      = 0x00493E8Fu; /* sets [esi+0x53B8]=1; pop esi; ret */
-constexpr uint32_t VA_Combat_RedrawDirtyStacks_CB3      = 0x00495BF0u; /* orig: 55 8B EC; default leave unpatched (delegated to CB4) or 55 -> C3 */
-constexpr uint32_t VA_CombatStack_Draw_SkipSeam_CB4     = 0x0043E184u; /* orig: 8B 83 00 01 00 00 -> patch: E9 33 08 00 00 90 (jmp 0x0043E9BC, ESP delta=0) */
+constexpr uint32_t VA_Combat_RedrawDirtyStacks_CB3      = 0x00495BF0u; /* preserve dry-run flags and dirty rectangle calculations */
+constexpr uint32_t VA_CombatStack_Draw_SkipSeam_CB4     = 0x0043E184u; /* research anchor; jumping to 0x0043E9BC bypasses dry-run, counts and effects */
 constexpr uint32_t VA_CombatStack_Draw_ResumeTail_CB4   = 0x0043E9BCu; /* SEH epilogue of CombatStack::Draw (ret 0x0C) */
 
 /* R5 + R6 Sealed Production Seams (Town, Video, Viewport & Resource Fixups) */
 constexpr uint32_t VA_MouseMgr_SetCursor_ResumeTail_S2b = 0x0050DA01u; /* push ebx; call [LeaveCriticalSection] epilogue */
-constexpr uint32_t VA_Town_DrawScene_SkipSeam_TW1       = 0x005D541Au; /* [R5-1 LIVE_PASS] orig: B9 80 A9 03 00 -> patch: EB 18 90 90 90 (jmp 0x005D5434, skips 960KB rep stosd + 1X bg) */
+constexpr uint32_t VA_Town_DrawScene_SkipSeam_TW1       = 0x005D541Au; /* historical R5-1 jump also skips clearing the 16-bit hit-ID buffer */
 constexpr uint32_t VA_Town_DrawScene_ResumeTail_TW1     = 0x005D5434u; /* call 0x004ED490 (InputManager::Poll) */
 constexpr uint32_t VA_Town_BuildingSprite_Draw_TW2      = 0x005C2FF0u; /* __thiscall ret 0x08; orig: 55 8B EC 56 8B F1; keep [esi+0x04] curFrame advance */
-constexpr uint32_t VA_Town_BuildingSprite_SkipVisual_TW2 = 0x005C3001u; /* [EXE_VERIFIED] orig: A1 FC 94 69 00 -> patch: E9 C9 02 00 00 (jmp 0x005C32CF, ESP delta=0; skips 7x 0x47BCF0 + 0x44FDB0) */
+constexpr uint32_t VA_Town_BuildingSprite_SkipVisual_TW2 = 0x005C3001u; /* research anchor; a jump to 0x005C32CF skips native frame advance and hover outline */
 constexpr uint32_t VA_Town_BuildingSprite_HitMask_TW2   = 0x005C32CFu; /* drawHitMask check -> 0x0044FDF0 writing buildingId+1 into [TownDlg+0x50] */
 constexpr uint32_t VA_Town_HitMask_HoverReadSite        = 0x005C77BAu; /* reads [TownDlg+0x50] 16-bit hit-ID buffer -> ds:0x006AA9E8 */
 constexpr uint32_t VA_Town_HitMask_ClickReadSite        = 0x005D34A2u; /* reads [TownDlg+0x50] 16-bit hit-ID buffer -> 0x005D4AC0 */
@@ -272,17 +272,16 @@ constexpr uint32_t VA_WinMgr_MoveDlg_CenterClamp800x600 = 0x005FF26Bu; /* hardco
 /* ============================================================================
  * R7 Network & DirectPlay 4 Transport Shim Boundary (EXE_VERIFIED)
  * ============================================================================ */
-constexpr uint32_t VA_CDPlay_Factory                    = 0x005555B0u; /* Recommended Transport Shim hook: creates 0xF4-byte CDPlay in g_NetSession (0x69D808) */
-constexpr uint32_t VA_CDPlay_Vtable                     = 0x00640D04u; /* 40-slot vtable (+0x00..+0x9C); +0x80=Send(0x497560), +0x88=Receive(0x4975B0), +0x8C=FormatErr(0x497C50) */
+constexpr uint32_t VA_CDPlay_Factory                    = 0x005555B0u; /* publishes the 0xF4-byte object to g_NetSession and returns bool in AL */
+constexpr uint32_t VA_CDPlay_Vtable                     = 0x00640D04u; /* native wrapper; +0x80 Send, +0x88 Receive, +0x8C FormatErr */
 constexpr uint32_t SIZE_CDPlay                          = 0x000000F4u;
 constexpr uint32_t OFF_CDPlay_IDirectPlay4A             = 0x0000002Cu; /* IDirectPlay4A* COM interface pointer */
 constexpr uint32_t OFF_CDPlay_LastHR                    = 0x00000040u; /* Last DirectPlay HRESULT; Receive returning false MUST set 0x887700BE on empty queue */
-constexpr uint32_t OFF_CDPlay_InboundDeque              = 0x00000068u; /* +0x68..+0x94 std::deque<H3NetPacket*> */
+constexpr uint32_t OFF_CDPlay_InboundDeque              = 0x0000006Cu; /* queue storage fields; count +0x94 */
 constexpr uint32_t HR_DPERR_NOMESSAGES                  = 0x887700BEu; /* Checked at 0x00552D67 inside ReceivePumpInner (0x00552B60) */
-constexpr uint32_t HR_DPERR_INVALIDPLAYER               = 0x88770096u; /* Triggers disconnect/0x3F6 cleanup in NetPacketFilter (0x00552DB0) */
+constexpr uint32_t HR_DPERR_INVALIDPLAYER               = 0x88770096u; /* separate send failure path at 0x0055340E */
 
 constexpr uint32_t VA_Net_g_NetSession                  = 0x0069D808u; /* CDPlay* */
-constexpr uint32_t VA_Net_g_NetQueue                    = 0x0069D630u;
 constexpr uint32_t VA_Net_g_LocalDpid                   = 0x0069D608u;
 constexpr uint32_t VA_Net_gbIsHost                      = 0x0069D804u;
 constexpr uint32_t VA_Net_g_NetReentryLock              = 0x0069958Cu; /* ProcessNetworkQueue (0x4F2CE0) reentry lock */
@@ -290,15 +289,15 @@ constexpr uint32_t VA_Net_g_LastKeepaliveTick           = 0x0069D818u; /* 600,00
 
 constexpr uint32_t VA_Net_BroadcastPacket               = 0x00482390u; /* forwards to SendPacketToPlayer(edx=0x7F) */
 constexpr uint32_t VA_Net_SendPacketToPlayer            = 0x005545F0u; /* __fastcall(pkt, playerIdxOr7F) + (compress, guaranteed) */
-constexpr uint32_t VA_Net_Retry5Send                    = 0x005533D0u; /* 6 attempts, 200ms Sleep, 15s (0x3A98) Retry/Cancel dlg 0x4F6530 */
+constexpr uint32_t VA_Net_Retry5Send                    = 0x005533D0u; /* ordinary retries: up to 6 attempts and 200ms pumped wait; dialog gets 15s */
 constexpr uint32_t VA_Net_ReceivePumpOuter              = 0x005546B0u; /* Sole caller: 0x004ED62B inside InputMgr::Poll (0x004ED490) */
 constexpr uint32_t VA_Net_ReceivePumpInner              = 0x00552B60u; /* Calls CDPlay::vtable+0x88 Receive */
-constexpr uint32_t VA_Net_PopPacket                     = 0x00554400u; /* Dequeues from CDPlay+0x68 via 0x00553040 */
+constexpr uint32_t VA_Net_PopPacket                     = 0x00554400u; /* dequeues via 0x00553040 using g_NetSession */
 constexpr uint32_t VA_Net_ProcessQueue                  = 0x004F2CE0u; /* AdvMap/global network queue consumer */
-constexpr uint32_t VA_Net_SendSaveGame                  = 0x004CB270u; /* orig.dat / data\diff.dat sender; 30s (0x7530) ACK timeout @ 0x004CB599 */
-constexpr uint32_t VA_Net_ChatOnPacket                  = 0x00554A20u; /* Inbound msgId=0x3EC chat hook (calls 0x00553840 & chat.wav) */
+constexpr uint32_t VA_Net_SendSaveGame                  = 0x004CAFD0u; /* turn-file sender entry; 30s check at 0x004CB599 */
+constexpr uint32_t VA_Net_ChatOnPacket                  = 0x00554A20u; /* formats chat: text in ECX, sender index in EDX */
 
-constexpr uint32_t VA_NewScenarioDlg_Vtable             = 0x00641CD0u; /* LAN/Hotseat lobby & scenario select dialog */
+constexpr uint32_t VA_NewScenarioDlg_Vtable             = 0x00641CACu; /* slot 9 at 0x00641CD0 points to 0x00587D00 */
 constexpr uint32_t VA_NewScenarioDlg_Proc               = 0x00587D00u; /* Main lobby dialog proc (polls 0x554400 -> 0x5887A0) */
 constexpr uint32_t VA_ChatEdit_VtableA                  = 0x00640E94u; /* H3ChatEdit / CombatChatEdit */
 constexpr uint32_t VA_ChatEdit_VtableB                  = 0x00640ECCu;
@@ -307,9 +306,9 @@ constexpr uint32_t VA_ChatEdit_VtableB                  = 0x00640ECCu;
 struct H3NetPacketHeader {
     int32_t  senderPlayerIdx; /* +0x00: ds:0x00699554 (-1 for system/keepalive) */
     uint32_t senderDpid;      /* +0x04: ds:0x0069D608 */
-    uint32_t msgId;           /* +0x08: 0x3E8..0x436 */
+    uint32_t msgId;           /* +0x08: consumer-specific dispatch ranges */
     uint32_t totalSize;       /* +0x0C: total bytes incl. 20B header (>= 0x14) */
-    uint32_t subTypeOrArg1;   /* +0x10: payload follows at +0x14 */
+    uint32_t aux;             /* +0x10: e.g. original total bytes when compressed; payload +0x14 */
 };
 #pragma pack(pop)
 static_assert(sizeof(H3NetPacketHeader) == 0x14, "H3NetPacketHeader size mismatch");
@@ -338,7 +337,6 @@ constexpr uint32_t VA_Vtable_ViewWorldDlg        = 0x00643C54u;
 constexpr uint32_t VA_ViewWorld_Render           = 0x005FC4C0u;
 constexpr uint32_t VA_AdvMap_SidebarInit         = 0x004032E0u; // __thiscall ret 0x0C
 constexpr uint32_t VA_AdvMap_SidebarUpdate       = 0x00403940u; // __thiscall ret 0x04
-constexpr uint32_t VA_AdvMap_DrawMinimapFull     = 0x00415DE0u; // __thiscall ret 0x0C (144x144 sw buffer)
 
 // --- R10: Font, Audio/Video HD Replacement, Spellbook & Campaign ---
 constexpr uint32_t VA_Vtable_H3Font              = 0x0063E5F4u;

@@ -352,7 +352,7 @@
 | 0x00472890 | thunk_FUN_005baae0 | 语义候选 | unknown / jmp_thunk | (0 params) / undefined | Recovered atlas entry (5B, thunk=True -> 0x005BAAE0). Head: jmp    0x5baae0; nop; nop. |
 | 0x004D6D00 | ~exception | 语义候选 | __thiscall / jmp_thunk | (1 params) / void | Recovered atlas entry (5B, thunk=True -> 0x00617524). Head: jmp    0x617524; nop; nop. |
 | 0x004DA710 | thunk_FUN_004da510 | 语义候选 | unknown / jmp_thunk | (0 params) / undefined | Recovered atlas entry (5B, thunk=True -> 0x004DA510). Head: jmp    0x4da510; nop; nop. |
-| 0x004F0B10 | thunk_FUN_0044ff50 | 语义候选 | unknown / ret 2147483647 | (0 params) / undefined | Recovered atlas entry (5B, thunk=True -> 0x0044FF50). Head: jmp    0x44ff50; nop; nop. |
+| 0x004F0B10 | ThunkTo_0044FF50 | EXE 静态复核 | tail JMP; no local RET | forwards caller state | Jumps to 0x0044FF50, which writes vtable 0x0063BA24 and tail-jumps to 0x005FE430. |
 | 0x004F1190 | thunk_FUN_004f0fc0 | 语义候选 | unknown / jmp_thunk | (0 params) / undefined | Recovered atlas entry (5B, thunk=True -> 0x004F0FC0). Head: jmp    0x4f0fc0; nop; nop. |
 | 0x004F82E0 | timeGetTime | 历史确认（未逐项复核） | __stdcall / jmp_thunk | (0 params) / DWORD | Recovered atlas entry (6B, thunk=True -> 0x00000006). Head: jmp    DWORD PTR ds:0x63a354; nop; nop. |
 | 0x0050C1B0 | thunk_FUN_0050be10 | 历史推断 | unknown / jmp_thunk | (0 params) / undefined | Recovered atlas entry (5B, thunk=True -> 0x0050BE10). Head: jmp    0x50be10; nop; nop. |
@@ -368,7 +368,7 @@
 | 0x006034F0 | GetFileVersionInfoA | 语义候选 | __stdcall / ret 16 | (4 params) / BOOL | Recovered atlas entry (6B, thunk=True -> 0x00000001). Head: jmp    DWORD PTR ds:0x63a33c; jmp    DWORD PTR ds:0x63a344; jmp    DWORD PTR ds:0x63a340. |
 | 0x006034F6 | GetFileVersionInfoSizeA | 语义候选 | __stdcall / ret 8 | (2 params) / DWORD | Recovered atlas entry (6B, thunk=True -> 0x00000003). Head: jmp    DWORD PTR ds:0x63a344; jmp    DWORD PTR ds:0x63a340; jmp    DWORD PTR ds:0x63a018. |
 | 0x006034FC | VerQueryValueA | 语义候选 | __stdcall / ret 16 | (4 params) / BOOL | Recovered atlas entry (6B, thunk=True -> 0x00000002). Head: jmp    DWORD PTR ds:0x63a340; jmp    DWORD PTR ds:0x63a018; jmp    DWORD PTR ds:0x63a360. |
-| 0x00603502 | DirectDrawCreate | 历史确认（未逐项复核） | unknown / ret 2147483647 | (0 params) / undefined | Recovered atlas entry (6B, thunk=True -> 0x00000032). Head: jmp    DWORD PTR ds:0x63a018; jmp    DWORD PTR ds:0x63a360; jmp    DWORD PTR ds:0x63a364. |
+| 0x00603502 | DirectDrawCreate import thunk | EXE 静态复核 | tail JMP; no local RET | forwards the imported ABI | Jumps via IAT 0x0063A018 to xdd.dll DirectDrawCreate. |
 | 0x00603508 | closesocket | 语义候选 | __stdcall / ret 4 | (1 params) / int | Recovered atlas entry (6B, thunk=True -> 0x00000033). Head: jmp    DWORD PTR ds:0x63a360; jmp    DWORD PTR ds:0x63a364; jmp    DWORD PTR ds:0x63a37c. |
 | 0x0060350E | inet_ntoa | 语义候选 | __stdcall / ret 4 | (1 params) / char * | Recovered atlas entry (6B, thunk=True -> 0x00000034). Head: jmp    DWORD PTR ds:0x63a364; jmp    DWORD PTR ds:0x63a37c; jmp    DWORD PTR ds:0x63a368. |
 | 0x00603514 | gethostbyname | 语义候选 | __stdcall / ret 4 | (1 params) / hostent * | Recovered atlas entry (6B, thunk=True -> 0x0000003A). Head: jmp    DWORD PTR ds:0x63a37c; jmp    DWORD PTR ds:0x63a368; jmp    DWORD PTR ds:0x63a36c. |

@@ -31,7 +31,7 @@
 | `CombatManager::DrawBackground` | `0x00493CF0` | `__thiscall` / `ret` (`0`) | **`REPLACE_VISUAL_SUBPATH`**（需保留 `+0x53B8 = 1` 与快战门控） | `LIVE_PASS` | 跳过 `0x493D0E..0x493E8E` CPU 绘图，保留 `0x493E8F` 置位 |
 | `CombatManager::UpdateOrShowCombatUI` | `0x00494440` | `__thiscall` / `ret 0x18` | **`REPLACE_VISUAL_SUBPATH`**（禁整体跳过；含门控/输入泵/节拍/对话框同步/脏标志） | `LIVE_PASS`（切缝待 Phase 2） | 按第 6 节安全切缝旁路软件光栅与 `UpdateScreen`，未闭环前**不得标 `SAFE_REPLACE`** |
 | `CombatManager::RedrawDirtyStacks` | `0x00495BF0` | `__thiscall` / `ret` (`0`) | **`REPLACE_VISUAL_SUBPATH`**（置/清 `+0x13D2C`/`+0x13D34` 与脏区裁剪） | `LIVE_PASS` | GPU 批处理替代像素绘制，保留脏状态位与矩形裁剪 |
-| `CombatStack::Draw` | `0x0043E140` | `__thiscall` / `ret 0x0C` | **`REPLACE_WHOLE_CANDIDATE`**（纯视觉 + 临时渲染全局 `0x693858`） | `LIVE_PASS` | 可由 H3HD Shader 染色与 GPU 精灵渲染替代 |
+| `CombatStack::Draw` | `0x0043E140` | `__thiscall` / `ret 0x0C` | **`REPLACE_VISUAL_SUBPATH`** | 原版字节与调用链已复核 | 保留 Dry-Run 测量及数量牌、法术叠加的原生或等价消费者。 |
 | `CombatManager::HitTestHex` | `0x004647A0` | `__thiscall` / `ret 0x08` | **纯查询**（屏幕坐标 → `0..186` 六角格） | `LIVE_PASS` | 宽屏/缩放时须保证坐标逆映射一致 |
 | `CombatManager::TickAnimations` | `0x00474040` | `__thiscall` / `ret` (`0`) | **`REPLACE_VISUAL_SUBPATH`**（输入泵 `0x4ED490` + 节拍写 `0x698998` + `0x4960D0` 待机帧推进） | `STATIC_ONLY`（待 Phase 2 命中） | 禁整体跳过；保留 `0x46A4A0`/`0x4ED490`/节拍与 `0x4960D0` 状态推进（详见第 8 节） |
 | `GetEffectiveSpeed` / `HexDistance` / `IsHexInMoat` / `RecalculateAllStacksMoraleLuck` / `IsHexBlockedForMovement` / `IsStackAutoControlled` | `0x448CD0` / `0x469670` / `0x469DC0` / `0x469750` / `0x469A10` / `0x474BF0` | 各已核 | **规则权威（禁改）** | `LIVE_PASS` | 原样保留，H3HD 仅只读消费 |
@@ -63,7 +63,7 @@
 | VA 区间 | 原生行为 | 副作用 / 寄存器约束 | H3HD 切缝处置 |
 |---|---|---|---|
 | `0x494440..0x494475` | 入口栈帧、检查 `[esi+0x132F8]`、`call 0x46A4A0 (IsQuickCombat)`、`[esi+0x13300]`；`push ebx; mov bl,[ebp+0xC]` | 快战/隐藏战/无 UI 时直接跳 `0x494C0E` | **原样保留** |
-| `0x494476..0x4944B7` | `push edi`（`0x494478`，与 `0x494B0D pop edi` 配对）；若 `bl!=0` 调 `0x495BF0` 并置 **`[esi+0x13D30]=1`**（`0x494482`）；若 `ds:0x69D7C4 \|\| ds:0x69D7D4` 清 **`[esi+0x13D30]=0`**、`[ebp+0x10]=0`、`[ebp+0x0C]=0`（`0x4944A4..0x4944B4`） | **状态副作用区**；须保持 `edi` 栈平衡及 `+0x13D30` / `[ebp+0xC]/[ebp+0x10]` 语义 | **保留状态位与栈平衡**；可仅旁路 `0x49447D (call 0x495BF0)` 像素绘制 |
+| `0x494476..0x4944B7` | `push edi`（`0x494478`，与 `0x494B0D pop edi` 配对）。`bl` 为第二个栈参数低字节，非零调用 `0x495BF0` 并置 `[esi+0x13D30]=1`。任一全局字节 `0x69D7C4/0x69D7D4` 非零时清脏状态和第二、第三个参数的低字节。 | 状态和脏区测量 | 保留状态位、栈平衡及 `0x49447D` 的脏区测量合同。 |
 | `0x4944B8..0x4945C4` | 3 处 `H3Pcx16::DrawToPcx16 (0x44E2B0)` 背景拷屏（`0x4944FD`/`0x494568`/`0x4945B7`）及 `0x4945C0 call 0x493CF0 (DrawBackground)` | 仅 `0x493CF0` 会在末尾置 `[esi+0x53B8]=1` | **安全旁路区 #1**：跳过全部 `0x44E2B0` 拷屏与 `0x493CF0` 绘图（若 `[esi+0x53B8]==0` 须代置 `1`），直接落到 `0x4945C5` |
 | `0x4945C5..0x494AA3` | 11×15 地面障碍物 (`0x495500`)、攻城底墙 (`0x4958E0`)、双英雄与旗帜 (`0x4952B0`)、11 行×8 层光栅主循环（`0x494C20`/`0x43E140`/`0x495500`/`0x494F40`/`0x4958E0`）与前景城墙 | **唯一非视觉副作用在 `0x494A62`**：每行调用 1 次 **`0x004ED490 (InputManager::Poll)`**（共 11 次/帧）；无 RNG/规则写入 | **安全旁路区 #2**：在 **`0x4945C5`** 切入 H3HD GPU 战斗渲染并跳至 **`0x494AA4`**，旁路内**强制补调至少 1 次 `0x004ED490`** |
 | `0x494AA4..0x494AC0` | `0x494AAC call 0x473290(0)`（同步 `CombatDlg+0x50` 状态栏，因 `arg=0` 不调 `0x602BD0`）；若 `ds:0x6987C8!=0` 于 `0x494ABC call 0x495650`（同步 `CombatDlg+0x74..0x88` 6 个控件） | 对话框 UI 逻辑状态同步 | **原样保留** |
@@ -77,7 +77,7 @@
 - `CombatMgr::DrawMoatOrWall (0x00494C20)`：仅调 `0x4957B0` → **`REPLACE_WHOLE_CANDIDATE`**。
 - `CombatMgr::DrawBackground (0x00493CF0..0x00493E9A, __thiscall, ret 0)`：唯一调用方 `0x4945C0`；调 `0x46A4A0`（快战门控）、`0x55CF00`/`0x55A800`、`0x44FDB0`/`0x44E2B0`、`0x493930`，于 `0x493E8F` 置 **`[esi+0x53B8] = 1`**，无 RNG/输入/音频副作用 → **`REPLACE_VISUAL_SUBPATH`**（安全切缝：`0x493D0E..0x493E8E` 可跳过，保留 `0x493CF3` 门控与 `0x493E8F` 置位）。
 - `CombatMgr::RedrawDirtyStacks (0x00495BF0..0x00495F4D, __thiscall, ret 0)`：全 `.text` 14 处调用方（含 `0x49447D`、`0x4965E1`）；遍历 `+0x14000` 脏栈/英雄/障碍物表，置/清 `CombatMgr+0x13D2C/+0x13D34`，调 `0x43E140`/`0x495F50`/`0x495090`，尾部 `0x495EFB..0x495F46` 裁剪脏区 `[esi+0x13D38..0x13D44]`；无 RNG/输入/音频副作用 → **`REPLACE_VISUAL_SUBPATH`**（保留 `+0x13D2C/+0x13D34` 清零与脏区裁剪）。
-- `CombatStack::Draw (0x0043E140..0x0043E9CE, __thiscall, ret 0x0C)`：全 `.text` 7 处调用方（`0x4468B7`/`0x446AF3`/`0x4948E8`/`0x494FC9`/`0x495079`/`0x495C64`/`0x4B4D60`）；调 `0x46A4A0`（快战门控）、`0x47BCC0`（DEF）、`0x522650..0x522D50`（临时调色板染色）、`0x44E940`/`0x4B5490`（数量框文字）与 `0x4953B0`（法术叠加），仅写临时渲染偏移 `ds:0x00693858`，无 RNG/输入/音频/规则副作用 → **`REPLACE_WHOLE_CANDIDATE`**。
+- `CombatStack::Draw (0x0043E140..0x0043E9CE, __thiscall, ret 0x0C)` 由 `0x00495C64` 等处调用。保留 `0x0046A4A0` 的快战门控、`0x0043E56E` 读 Dry-Run 标志及其下游测量、`0x0043E78A -> 0x004B5490` 数量文字和 `0x0043E9B7 -> 0x004953B0` 法术叠加。`0x0047BCC0` 读取 `[this+0x20]` 并在非空时返回其 `+0x1C`，该战斗调用链把结果用作调色板数据。调色板读取、像素绘制与矩形测量应分别验证，禁止以 CB4 栈平衡为由整体跳过。
 
 ## 8. 深度静态审计：`0x00474040 (CombatManager::TickAnimations)`（完成）
 

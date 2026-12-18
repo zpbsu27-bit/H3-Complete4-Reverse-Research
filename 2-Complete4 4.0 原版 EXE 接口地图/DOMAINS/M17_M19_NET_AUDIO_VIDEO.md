@@ -1,6 +1,6 @@
 # M17 + M19 — DirectPlay 联机通信与 Miles 音频 / Smacker 视频规范
 
-[返回总目录](../README.md) · [H3HD开发边界](../H3HD开发指南.md) · [待补问题](../待补研究.md)
+[返回总目录](../README.md) · [H3HD开发边界](../H3HD开发指南.md)
 
 > 本章保留当前专项技术结论及方案；未经逐条复核的原作者推断仍按候选处理。若与总览或审核索引冲突，以后者为准；动态退栈不等于完整ABI或SAFE_REPLACE。
 
@@ -11,34 +11,23 @@
 
 ---
 
-## 1. DirectPlay 联机与 COM 生命周期（M17，R7 深度逆向定稿）
+## 1. DirectPlay 联机与 COM 生命周期（M17）
 
-- **联机模式与核心全局（EXE 实证）**：
-  - `gbMultiplayer (0x0069954C)`：非零表示联机/网络会话活跃。
-  - `g_NetSession (0x0069D808)`：指向 `CDPlay` 传输层对象（大小 `0xF4` 字节，工厂函数 `0x005555B0`，`0x0055563B` 写入虚表指针 `0x00640D04`，共 40 槽 `+0x00..+0x9C`）。
-  - `g_LocalDpid (0x0069D608)`、`gbIsHost (0x0069D804)`、`g_NetReentryLock (0x0069958C)`、`g_LastKeepaliveTick (0x0069D818)`、`g_NetQueue (0x0069D630)`。
-  - DirectPlay 4 COM 标识（`.rdata` 逐字节核验）：
-    - `CLSID_DirectPlay (0x00643E18)` = `{d1eb6d20-8923-11d0-9d97-00a0c90a43cb}`
-    - `IID_IDirectPlay4A (0x00643E28)` = `{0ab1c531-4745-11d1-a7a1-0000f803abfc}`
-    - `H3_APP_GUID (0x0063DC18)` = `{8b743aa0-53b2-11d2-808a-00600895fb43}`
-- **最小现代传输层替换接缝（`CDPlayShim`）**：
-  - Hook `0x005555B0` 返回 `0xF4` 字节的 `CDPlayShim` 对象并挂载自定义虚表，仅需实现 `0x00640D04` 中的 **15 个核心虚槽**（`+0x00` 析构 / `+0x04` / `+0x08` / `+0x0C` / `+0x10` / `+0x18` / `+0x1C` / `+0x20` / `+0x5C` / `+0x60` / `+0x64` / `+0x68` / `+0x70` / `+0x80 Send (0x00497560)` / `+0x88 Receive (0x004975B0)`）即可彻底绕开 `dplayx.dll`，对接现代 TCP/QUIC/Relay 传输。
-  - **关键契约（`DPERR_NOMESSAGES`）**：`0x00552D67` 原指令为 `3d be 00 77 88 74 34`（`cmp eax, 0x887700BE; je +0x34`）。当 `CDPlayShim::Receive (+0x88)` 因队列为空返回 `false` 时，**必须同步写入 `[this+0x40] = 0x887700BE`**，否则原版收包泵会误判为致命传输错误。
-- **消息协议与同步状态机（20 字节定长包头 `H3NetPacketHeader`）**：
-  - 包头布局（已入 `sdk/H3_COMPLETE4_H3HD_HOTPATHS.h`，`static_assert(sizeof == 0x14)`）：`+0x00 senderDpid`、`+0x04 msgId (0x3E8..0x436)`、`+0x08 totalSize`、`+0x0C field_0C`、`+0x10 payloadSize`。
-  - **收包主泵**：`InputManager::Poll (0x004ED490)` 内部 `0x004ED62B`（`e8 80 70 06 00`）是 `ReceivePumpOuter (0x005546B0)` 的**唯一调用点**，每 60ms (`+0x3C`) 驱动 `0x00552B60` 读取网络包入 `g_NetQueue (0x0069D630)`。
-  - **发包重传与超时**：`Retry5Send (0x005533D0)` 最多尝试 6 次（每次间隔 200ms），超过 15s (`0x3A98`) 弹出网络等待弹窗 `0x004F6530`；对端 ACK 超时门限在 `0x004CB599`（`3d 30 75 00 00`，即 `0x7530` = 30,000ms）。
-  - **战斗锁步与回合交接**：战斗核心消息 ID 包含 `0x3EE`（动作指令）、`0x3F0`（就绪确认）、`0x3EC`（联机聊天）、`0x3F6`（断线通知）；回合交接差异同步文件位于 `.rdata` `0x00660410 ("orig.dat")` 与 `0x00677FA0 ("data\diff.dat")`；会话随机数同步点 `0x00554F10` 显式调用 `RNG::Seed (0x0050C5F0)` 与 `RNG::RandRange (0x0050B230)`。
-- **联机大厅与聊天 UI 接缝**：
-  - 联机建房/选图大厅：`NewScenarioDlg`（虚表 `0x00641CD0`，消息处理 `0x00587D00`）。
-  - 联机聊天输入框：`H3ChatEdit`（虚表 `0x00640E94`）与 `CombatChatEdit`（虚表 `0x00640ECC`）；入站聊天文本统一拦截点为 `0x00554A20`。
-- **COM 生命周期与 H3HD 联机红线**：
-  - `ole32.dll` 仅导入 `CoInitialize` 与 `CoCreateInstance`，原版退出前不调用 `CoUninitialize`；H3HD 若在同一主线程使用 DirectWrite/WIC/COM，须做好 STA 幂等与 `RPC_E_CHANGED_MODE` 容错。
-  - 联机模式下严禁阻断 `0x004ED490` / `0x00555190` 收包泵，且严禁在任何本地渲染 Hook 中调用 `RNG::RandRange`。
-- **R7-3 实机保活验证结果（单实例内存态 `CDPlayShim`）**：
-  - 条件：`gbMultiplayer = 1`、`0x4EC61A` 空队列等待 `waitMs = 4`、小窗口最小化（`IsIconic = True`）持续 `47,094.2 ms`（原始汇总 `tmp/r7_net_summary.json`）。
-  - 实测指标：`0x005546B0` 与 `CDPlayShim::Receive (+0x88)` 均精确触发 `762` 次（最小化频率 `16.18 Hz` vs 前台 `16.13 Hz`），最大间隔 `101.15 ms`，主线程 CPU `0.33%`，`net_retry_delta = 0`，`ddraw_blt_delta = 0`，进程存活 `alive = true` 且干净退出 `clean_exit = true`。
-  - **范围边界说明**：R7-3 已闭环验证“主循环最小化保活 + `CDPlayShim` 虚表与 `0x887700BE` 契约”；**双机真实 TCP/IP 联机回合交接（`orig.dat`/`diff.dat` 零失步）**仍列为联机上线前的双端实机验收项。
+样本为 PE32 i386，基址 `0x00400000`，SHA-256 `aac39e8cf7ff46fb009057bd53716f4be46a88a49b857165b8d19e04df9d3d7d`。独立复核使用 ReverseResearch 和 radare2 6.2.2，证据限于母本静态字节、分支与当前 H3 生产调用链。
+
+| 项目 | 独立复核结果 |
+|---|---|
+| 原版创建与生产接管 | `0x005555B0` 返回 AL 成功状态，分配 `0xF4`，在 `0x0055563B` 写虚表 `0x00640D04`，`0x00555659` 将指针写到 `0x0069D808`。调用方 `0x005556EF` 和 `0x0055593C` 均检查 AL。原生初始化槽 `+0x04 -> 0x00498A60` 调 `CoCreateInstance`。H3HD 持有 IAT `0x0063A444` 的真实接缝，LuckbarNet 构造 COM Play4A / Lobby3A 对象。原版 `CDPlay` 包装层继续成立。 |
+| 两层虚表 | 原生 `CDPlay` 的 `+0x80/+0x88/+0x8C` 分别指向 `0x00497560/0x004975B0/0x00497C50`，COM 指针在 `this+0x2C`。原生表连续函数指针延伸到 `+0x120`，随后是浮点数据和下一张表。64 项机器索引是截取，早期 40 槽和 15 槽替换范围都不足以描述它。其外层 Send / Receive 与 COM 的 `+0x68/+0x64` 分开核对。 |
+| GUID | `0x00643E18` 为 `CLSID_DirectPlay = {d1eb6d20-8923-11d0-9d97-00a0c90a43cb}`，`0x00643E28` 为 `IID_IDirectPlay4A = {0ab1c531-4745-11d1-a7a1-0000f803abfc}`，`0x0063DC18` 为应用 GUID `{8b743aa0-53b2-11d2-808a-00600895fb43}`。原版直接导入 ole32 的 `CoInitialize` 和 `CoCreateInstance`，导入表中无 `CoUninitialize`。 |
+| 收包与空队 | `0x004ED62B` 是本次扫描找到的唯一直接调用 `0x005546B0` 的位置。`0x004ED623` 设下一轮 60 ms 阈值，`0x005546B0` 检查模式和会话后进 `0x00552B60`。COM `Receive` 在空队时返回 `0x887700BE`，由原版 `0x004975EF` 写入包装层 `+0x40`，`0x00552D67` 按空队退出。缓冲不足 `0x8877001E` 走原版重配与再次读取。 |
+| 队列与计时 | `0x00554400` 从 `0x0069D808` 取 receiver 后调用 `0x00553040`，后者消费包装层 `+0x6C` 起的队列字段，`+0x94` 为数量。`0x0069D630` 是另一个回合计时对象，`0x004ED630` 把它交给 `0x00557AF0`，`0x00557AA0` 对照时钟与限时。`0x0069D818` 的 600,000 ms 分支在 `0x0055473C` 构造 `0x42F`，所以该阈值用于周期发送。 |
+| 20 字节原包头 | `+0x00` 玩家索引，`+0x04` DPID，`+0x08` 消息 ID，`+0x0C` 当前总长，`+0x10` 是保留或按路径使用的字段。`0x0055473C..0x00554781` 构造 `0x42F`，`0x00554649/0x0055465B` 写前两字段，`0x005533FD` 以 `[pkt+0x0C]` 发包。`0x00553345` 把原包总长写入压缩包的 `+0x10`，负载从 `+0x14` 开始。冒险分派的 `0x3E8..0x436` 是该跳表范围。 |
+| 重试和状态 | `0x005533D0` 的循环计数从 0 到 5。普通发送失败走 `0x004F83C0` 的 200 ms 消息等待，第六次失败后调用 `0x004F6530` 并传入 15,000 ms。`0x88770096` 是 INVALIDPLAYER，与 E_INVALIDARG 有专门分支，相关掉线处理构造 `0x3F6`。`0x004CB599` 的 30 s 位于回合文件交接等待路径。 |
+| 聊天、战斗和大厅 | `0x3EC` 的冒险分派入口 `0x00405EE2` 把 `pkt+0x14` 放 ECX、玩家索引放 EDX，再调 `0x00554A20` 格式化聊天。实读 `0x00478F0B` 构造 `0x3EE`，`0x00475200/0x00475FC1` 构造 `0x3F0`。选图对话框基虚表为 `0x00641CAC`，槽 9 在 `0x00641CD0` 指向 `0x00587D00`。`0x00554F10` 的一条分支在 `0x0055503F/0x0055504B` 调 Seed/RandRange，按此分支验证同步。 |
+| 回合文件与退出 | `0x004CAFD0` 是带 SEH 的发送函数入口，`0x004CB270` 是内部条件指令。发送侧使用 `0x00677FB0 (data\orig.dat)` 与 `0x00677FA0 (data\diff.dat)`，接收侧 `0x004CC496` 是打开差异文件路径内的指令。`0x005544B0` 经 `+0x20/+0x18/+0x00` 作关闭及退役，并清会话指针与联机标志。 |
+
+R7-3 历史记录报告单实例最小化 47.09 秒、收包调用 762 次和干净退出。本轮目录中未取得引用的原始汇总，保留为历史报告。真实双端最小化、战斗锁步、回合状态/RNG 和自然关房仍需独立验收。
 
 ## 2. Miles/AIL 音频与 Smacker/Bink 视频（M19）
 
@@ -52,8 +41,8 @@
 
 ## 3. 联机发包/超时与 Miles/Bink 初始化边界
 
-- **`NetManager::SendPacketToPlayer (0x005545F0, ret 0x08)` / `BroadcastPacket (0x00482390)` / `ProcessNetworkQueue (0x004F2CE0)`**：均以 `0x0069954C != 0` 为联机总开关；`0x005546B0` 含 `0x927C0`（600,000 ms）联机超时检测。
-- **`SoundManager::InitAudio (0x005997D0)`**：经 IAT `0x63A3E0..0x63A43C` 初始化 Miles Sound System 驱动，并经 `_SmackSoundUseMSS@4 (0x63A450)`、`0x5999EF (_BinkOpenMiles@4)` 与 `0x5999FA (_BinkSetSoundSystem@8)` 绑定 Smacker/Bink 音频输出；`BinkVideo::OpenAndStart (0x004B69F0)` 经 `binkw32.dll` IAT `0x63A38C..0x63A3BC` 启停 Bink 过场视频。
+- `0x005545F0` 用 ECX 接包、EDX 接目标索引，两个附加栈参数控制压缩与发送标志，退栈 `0x08`。索引 `0x7F` 走广播目标。消费者 `0x004F2CE0` 在 `0x004F2D10` 检查字节重入标志 `0x0069958C`。
+- **音视频接口划分**。`SoundManager::InitAudio (0x005997D0)` 通过 Miles 及 Smacker/Bink 音频入口初始化输出。Bink 启动可沿 `0x0044D830` 核对。`0x004B69F0` 的 `0x004B6A0F/0x004B6A20/0x004B6A34` 分别访问 IFC20 的 DestroyEffect、CreateEffect、Start。
 
 ## 4. 循环音通道池 (`0x00599E80`/`0x0059A210`)、视频帧推进 (`0x00597740`) 与退出静默
 
@@ -63,11 +52,11 @@
   - **`SoundManager::PlaySample (0x0059A210, __thiscall, ret 0x04)`**：共 28 处直接调用方（含 `0x47FFB0` 启动移动循环音）。校验 `0x699290`/`[ecx+0x3C]`/`[ecx+0x84]`/`0x691209`/`0x698764` 后，加 `SoundManager+0x90` 临界区，按 `[wav+0x28]` 索引通道分组表 `0x00684AB8`，遍历 `[ecx+0x44 + esi*4]` 查找 `AIL_sample_status == 2 (SMP_DONE)` 的空闲槽（满槽时按轮转抢占并先调 `AIL_end_sample`），绑定音频缓冲、循环次数、音量并启动播放。
 - **视频双入口分工（`0x005976E0` vs `0x00597740`）**：
   - `Video::Tick (0x005976E0, ret 0x00)`：由 `IdleTick (0x4F7FB0)` 调用，带重入守卫 `ds:0x69FE54`，分别推进 Smacker (`0x598EB0`) 与 Bink (`0x44DAA0`)。
-  - **`Video::DoFrame (0x00597740, ret 0x00)`**：7 处直接调用方（含 `H3BaseDlg::Redraw 0x5FF0A7`、`0x5FEBD4`、`0x4EE88C`）。不置 `0x69FE54`；若 Smacker 活跃且未暂停 (`0x69FE18 == 0`) 且 `0x69FE5C != 0`，调用 `smackw32.dll!_SmackDoFrame@4 (0x63A454)`；若 Bink 活跃且未暂停 (`0x694CDC == 0`)，尾跳 `0x0044D9E0`（调 `_BinkDoFrame@4`）。因此 H3HD 替换 `0x5FEFF0` 绘制子路径时**严禁跳过 `0x597740`**。
+  - **`Video::DoFrame (0x00597740, ret 0x00)`** 由 `H3BaseDlg::Redraw (0x005FF020)` 在 `0x005FF0A7` 条件调用。Smacker 与 Bink 分别按活跃及暂停状态推进。替换弹窗绘制须保留此调用，`0x005FEFF0` 是按控件 ID 查找。
 - **退出静默链（`App::Shutdown 0x004F3690` 内部调用序）**：
-  1. `ExecutiveManager::CloseAll (0x004B0990, ret 0x00)`：置 `ds:0x699608 = 1` → 调 `SoundManager->vtable[1]`（停止采样并调 `mss32.dll!_AIL_shutdown@0 (0x63A434)`）。
-  2. `NetManager::Shutdown (0x005544B0, ret 0x00)`：清空联机标志 (`0x69D804`/`0x6989F0`/`0x69D7B8`/`0x69D7C4`) 与 20 槽玩家表 (`0x69D7B0`, 步长 `0x88`)；若 `0x69954C != 0`，经 `0x69D808` 虚表 `[+0x20]/[+0x18]/[+0x00]` 关闭 DirectPlay 会话并清零 `0x69954C`。
-  3. 视频清理：`0x00598440` 释放 3 块 Smacker 全局缓冲 (`0x69FE2C`/`0x69FDE0`/`0x69FE28`)；`0x005986E0` 调用 `CloseHandle` 关闭 3 个 `.vid` 文件句柄 (`0x682E80`/`0x682E7C`/`0x682E84`) 并释放索引表 (`0x69D848`/`0x69D850`)。
+  1. `0x004F374E` 调 `NetManager::Shutdown (0x005544B0)`，由包装层关闭或退役会话并复位联机槽。
+  2. `0x004F3759` 调 `ExecutiveManager::CloseAll (0x004B0990)` 完成对象栈的关闭。更早的音频及窗口清理见 [M20](M14_M20_CORE_DATA_SYNC_QUIESCENCE.md)。
+  3. `0x004F3768/0x004F376D` 调 `0x00598440/0x005986E0` 清理视频缓冲与 VID 句柄。
   4. `SoundManager` 析构（`0x004F387A..0x004F389F`）：销毁 `+0x90`/`+0xA8`/`+0xC0` 三个 `CRITICAL_SECTION`。
 
 ## 5. 静态与动态缺口区分登记（M17/M19）
@@ -75,8 +64,8 @@
 | 条目 | VA | 当前状态 | 缺口说明 |
 |---|---|---|---|
 | `Video::SmackToBufferRect` | `0x005979D0` | `LIVE_PASS` | 过场/主菜单视频解码写入帧缓冲已实机验证 |
-| `CDPlay` 工厂 / 虚表 / `DPERR_NOMESSAGES` / `ReceivePumpOuter` | `0x005555B0` / `0x00640D04` / `0x00552D67` / `0x005546B0` | `EXE_VERIFIED + LIVE_SHIM_PASS` | R7 已完成 EXE 逐字节/GUID 确权，且单实例 `CDPlayShim` 最小化 `47.09s` 实机保活通过（`762` 次、`16.18 Hz`、CPU `0.33%`） |
-| `NetManager` 协议包头 / `Retry5Send` / 战斗锁步 / 聊天拦截 | `0x005533D0` / `0x004CB599` / `0x00554A20` | `EXE_VERIFIED` | 包头（20B）、消息 ID（`0x3E8..0x436`）、`0x7530` 超时与 `orig.dat`/`diff.dat` 已静态确权；**双机真实 TCP/IP 回合交接**留待双端实机联调验收 |
+| 创建、收包与 HRESULT | `0x005555B0` / `0x00640D04` / `0x00552D67` / `0x005546B0` | 静态独立复核 | 单实例 R7-3 只保留历史报告，当前候选需重验。 |
+| 发送、战斗消息与回合文件 | `0x005533D0` / `0x004CB599` / `0x00554A20` | 静态独立复核 | 真实双端协议结果仍待联测。 |
 | `SoundManager::StopSample` / `PlaySample` | `0x00599E80` / `0x0059A210` | `STATIC_ONLY` | 静态 ABI（`ret 0x04`）与 `SoundMgr+0x90` 锁闭环；尚未独立登记动态退栈 |
 | `Video::Tick` / `Video::DoFrame` | `0x005976E0` / `0x00597740` | `STATIC_ONLY` | 静态确认 `ret 0x00` 与 Smacker/Bink 帧推进副作用；待独立动态采样 |
 

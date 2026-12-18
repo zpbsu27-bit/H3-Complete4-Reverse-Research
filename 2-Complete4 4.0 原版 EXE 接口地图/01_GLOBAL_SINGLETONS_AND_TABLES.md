@@ -102,7 +102,7 @@ MouseManager 的虚表 0x00640028 为4槽，slot3为deleting destructor 0x0050CB
 |---|---:|---|---|---|
 | gbAppActive | 0x006783D0 | int32 / bool | `WndProc (0x4F7C00)` 响应 `WM_ACTIVATEAPP` 写入；失焦为 0 | CONFIRMED |
 | gbMultiplayer | 0x0069954C | int32 / bool | 联机标志（275 处引用）；**不是** `TownManager`（后者为 `0x006994FC`） | CONFIRMED |
-| g_InDlgRedrawGuard | 0x00699578 | uint32 | `H3BaseDlg::Redraw (0x5FF020)` 重入标志；临时置 1 可做零补丁纯视觉重绘 | CONFIRMED |
+| g_InputPollReentryGuard | 0x00699578 | uint32 | `0x004ED490` 的消息泵重入标志。入口非零时直接返回，泵在自身调用内置位与清零。 | EXE 静态复核 |
 | g_FullScreen | 0x006987B8 | uint32 / bool | 全屏标志；启动前（`CREATE_SUSPENDED`）置 0 配合 `0x50B370`/`0x6014A9` 补丁实现小窗口零闪烁启动 | CONFIRMED |
 | g_lpDD / Primary / Back | 0x006AACB8 / BC / C0 | IDirectDraw* / Surface* | `0x6AACB8=g_lpDD`、`0x6AACBC=g_PrimarySurf`、`0x6AACC0=g_BackSurf`；`0x6AACC4/C8/CC` 为光标表面 1/2/3、`0x6AACD0=g_Clipper`（EXE 实证） | CONFIRMED |
 | _pnhHeap | 0x006AB800 | _PNH 回调指针 | MSVC6 `operator new` OOM 回调槽（仅拦截原版 EXE CRT 堆；严禁用于 D3D12 资源同步驱逐，仅可作诊断计数） | CONFIRMED |
@@ -110,8 +110,8 @@ MouseManager 的虚表 0x00640028 为4槽，slot3为deleting destructor 0x0050CB
 | g_AsyncCursorQuitFlag | 0x00699608 | uint8_t | `0x577740` 退出标志；置 1 后调 `0x577810` 可 100% 静默线程 | CONFIRMED |
 | g_MouseDrawGuard | 0x0069CA22 | uint8_t | `MouseMgr::DrawCursor (0x50CD90)` 重入守卫字节 | CONFIRMED |
 | g_PaletteAnimTick / NetPumpTick | 0x006989B4 / AC | uint32_t | `0x4ED490` 调色板动画节拍（110/200ms）与网络收包泵节拍（60ms） | CONFIRMED |
-| g_NetQueue / g_NetSession | 0x0069D630 / 0x0069D808 | struct / ptr | DirectPlay 全局收包队列与 `CDPlay*`（大小 `0xF4`，vtable `0x00640D04`，`+0x2C` 为 `IDirectPlay4A*`，`+0x40` 为 `lastHR`） | CONFIRMED |
-| g_LocalDpid / gbIsHost | 0x0069D608 / 0x0069D804 | uint32 / int32 | 本地玩家 `DPID` 与房主标志（`1`=房主，`0`=客户端） | CONFIRMED |
+| g_TurnTimer / g_NetSession | 0x0069D630 / 0x0069D808 | struct / ptr | 回合计时对象由 `0x00557AF0` 服务。后者指向 `0xF4` 字节 `CDPlay`，`+0x2C` 为 COM 指针，`+0x40` 为 HRESULT，`+0x6C` 起为队列字段。 | EXE 静态复核 |
+| g_LocalDpid / gbIsHost | 0x0069D608 / 0x0069D804 | uint32 / uint8 | 本地 DPID 与房主标志。退场在 `0x005544B9` 清房主字节。 | EXE 静态复核 |
 | g_NetReentryLock / g_LastKeepaliveTick | 0x0069958C / 0x0069D818 | uint32 / uint32 | `ProcessNetworkQueue (0x4F2CE0)` 重入锁与 10 分钟周期心跳（`0x927C0`, `msgId=0x42F`）时间戳 | CONFIRMED |
 
 ## 7. 使用边界

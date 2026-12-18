@@ -17,7 +17,7 @@
 ## 2. 跨版本 / HD 3.45 差异隔离原则
 
 - 历史上存在的 `HD 3.45` 或其他发行版（SoD 3.2 / GOG / 俄版）在未取得对应二进制签名与独立反汇编实证前，**严禁推测或复用 4.0 绝对地址**。
-- H3HD 工程消费接口时，应对 `09-FINAL-DEV-REFERENCE/DOMAINS/M01..M22` 中给出的 4.0 绝对 VA 进行版本指纹校验（如检查入口特征字节或 PE `TimeDateStamp`/`SizeOfImage`），确保不在未知版本上误打补丁。
+- H3HD 使用本目录的 `DOMAINS` 及项目的 `shared/native/complete4_profile.h` 核对样本与入口字节。用 ReverseResearch 比对两份补充样本 `H3-345-current-FFB.exe` 与 `H3-345-historical-560.exe`，均为 PE32 且入口 RVA 为 `0x0021A884`。两份文件的 SHA 匹配各自清单，复用下表 4.0 原始文件偏移时均为 0/15 组匹配。样本的发行来源仍无原始发行凭证。
 
 ## R12-2 Complete 4.0 全量 PE 指纹与 15 处注入前字节校验门禁
 
@@ -33,8 +33,8 @@ H3HD 启动器在注入任何 Hook/Patch 前，须先校验以下 PE 身份与 1
 | `S1_SkipEntry` | `0x005FFEB2` | `0x1FFEB2` | `0F 8E 0F 03 00 00 A1 C0 AC 6A 00 6A` |
 | `S1_SkipResume` | `0x006001C7` | `0x2001C7` | `5E 8B E5 5D C3 90 90 90` |
 | `S2_BlitPcx16` | `0x006001D0` | `0x2001D0` | `55 8B EC 83 EC 14 53 56 57 8B 7D 0C` |
-| `S3_SmackFlip` | `0x00597BE4` | `0x197BE4` | `A1 C0 AC 6A 00 89 5D D0 89 5D D4 89` |
-| `S4_Fade` | `0x00601900` | `0x201900` | `3B C6 74 0C 8B 10 50 FF 52 08 89 35` |
+| Bink 直写 DDraw 分支 | `0x00597BE4` | `0x197BE4` | `A1 C0 AC 6A 00 89 5D D0 89 5D D4 89` |
+| DirectDraw 表面释放内部分支 | `0x00601900` | `0x201900` | `3B C6 74 0C 8B 10 50 FF 52 08 89 35` |
 | `IdleYield_Wait` | `0x004EC61A` | `0x0EC61A` | `89 75 E0 89 75 E8 89 75 E4 89 75 EC` |
 | `WinMode_50B370` | `0x0050B370` | `0x10B370` | `23 F1 3B C2 89 3D AC 87` |
 | `WinMode_6014A9` | `0x006014A9` | `0x2014A9` | `0F 94 C0 5E C3 32 C0 5E` |

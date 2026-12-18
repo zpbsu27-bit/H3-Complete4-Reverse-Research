@@ -1,4 +1,4 @@
-﻿VA	NAME	SOURCE_DOMAIN	SEMANTIC_TRACKS	VERIFIED_CLEANUP	STATIC_CFG_AUDIT	LIVE_ABI_AUDIT	REPLACEABILITY_CLAIM	RNG_RULE_EFFECT_STATUS	DEVELOPER_ACTION
+VA	NAME	SOURCE_DOMAIN	SEMANTIC_TRACKS	VERIFIED_CLEANUP	STATIC_CFG_AUDIT	LIVE_ABI_AUDIT	REPLACEABILITY_CLAIM	RNG_RULE_EFFECT_STATUS	DEVELOPER_ACTION
 0x005FE7C0	H3DlgItem::SendCommand	H3BaseDlg	DIALOG_EVENT	ret 0x8	PASS_R41	LIVE_RET_OBSERVED	YES_EVENT_HOOK_POINT	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
 0x005FEDE0	H3BaseDlg::ProcFocusedItem	H3BaseDlg	DIALOG_EVENT	ret 0x4	PASS_R41	LIVE_RET_OBSERVED	YES_EVENT_HOOK_POINT	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
 0x005FEFF0	H3BaseDlg::GetItemById	H3BaseDlg	DIALOG_EVENT	ret 0x4	PASS_R41	LIVE_RET_OBSERVED	YES_CACHEABLE_LOOKUP	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
@@ -30,7 +30,7 @@
 0x005FF3B0	H3BaseDlg::GetItemIdAtPoint	H3BaseDlg	DIALOG_EVENT	ret 0x8	PASS_R41	LIVE_RET_OBSERVED	YES_EVENT_HOOK_POINT	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
 0x00403420	AdvDlg::UpdateTownListScroll	AdvManager		ret 0xc	PASS_R41	LIVE_RET_OBSERVED	YES_PRIMARY_RENDER_BOUNDARY	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
 0x00403560	AdvDlg::DrawHeroListSlot	AdvManager		ret 0xc	PASS_R41	LIVE_RET_OBSERVED	YES_PRIMARY_RENDER_BOUNDARY	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
-0x00412C40	AdvManager::DrawViewport	AdvManager	WORLD_RENDER	ret 0x18	PASS_R41	LIVE_RET_OBSERVED	YES_PRIMARY_RENDER_BOUNDARY	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
+0x00412C40	AdvManager::DrawMinimap	AdvManager	WORLD_RENDER	ret 0x18	PASS_R41	LIVE_RET_OBSERVED	YES_PRIMARY_RENDER_BOUNDARY	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
 0x004B5820	H3Font::MeasureWrappedTextLines	H3Font	FONT_RENDER	ret 0x8	PASS_R41	LIVE_RET_OBSERVED	YES_PRIMARY_RENDER_BOUNDARY	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
 0x005FE410	H3DlgItem::ctor_Default	H3BaseDlg	WORLD_RENDER	ret 0x0	PASS_R41	LIVE_RET_OBSERVED	YES_EVENT_HOOK_POINT	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.
 0x005FE4F0	H3DlgItem::Proc	H3BaseDlg	WORLD_RENDER	ret 0x4	PASS_R41	LIVE_RET_OBSERVED	YES_EVENT_HOOK_POINT	NOT_SEPARATELY_VERIFIED	Investigate boundary; prove side effects and lifetime before skipping native work.

@@ -68,7 +68,7 @@
     - `DrawLine (0x004B5260, ret 0x2C, LIVE_PASS)` — 解析 `{` (`0x7B`) / `}` (`0x7D`) 金色切换、对齐模式 `0..9` 跳表 `0x004B547C`
     - `DrawText (0x004B5490, ret 0x24, LIVE_PASS)` — 按空格 (`0x20`) 断词、`\n` (`0x0A`) 硬换行；垂直居中 (`flags & 4`) / 底对齐 (`flags & 8`) 调 `GetLineCount`
     - `GetLineCount (0x004B5820, ret 0x08, LIVE_PASS)`
-    - `MeasureLineWidth (0x004B5920, ret 0x04, STATIC_ONLY)` — 全库 4 调用者 / 7 调用点：`0x005BB400` (`H3DlgEdit::Draw`)、`0x005BB660` (`H3DlgEdit::UpdateScroll`)、`0x00451220`（冒险地图侧栏 `AdStatOt.pcx`）、`0x004F6990`（`NormalDialog` 且 `[ebp+0x2A0]==1`）。**原生边界缺陷**：遇 `\n` (`0x0A`) 时 `0x4B5948 je 0x4B5979` 跳过了 `inc esi`，原版会死循环；H3HD 替代实现须在遇 `\n` 时终止当前行宽统计或安全前进。
+    - `MeasureLineWidth (0x004B5920, ret 0x04, STATIC_ONLY)`。母本 `0x004B5948` 遇 LF 跳至 `0x004B5979`，跨过 `0x004B5971` 的索引递增。索引仍小于串长时，`0x004B597B` 重新读取同一位置。静态缺陷需要调用方实际传入 LF 才触发，当前未确认生产输入命中。保留原生测宽、换行和文本光栅的独立合同。
     - `MeasureMaxLineWidth (0x004B5990, ret 0x04, LIVE_PASS)`
 - **H3HD 替代红线**：必须**成对替换绘制与度量**（`Draw*` + `GetLineCount`/`Measure*`），完整支持 `{`/`}` 零宽度颜色标签与 `0..9` 对齐码，确保原生弹窗自动尺寸计算与 `H3DlgEdit` 光标定位不溢出。
 

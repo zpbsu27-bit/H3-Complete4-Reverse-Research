@@ -1,4 +1,4 @@
-﻿VA	OBSERVED_RET_BYTES	RET_VALIDATION	OBSERVED_RUN_COUNT	VALIDATION_SCOPE	NAME	NONVOLATILE_REGISTERS
+VA	OBSERVED_RET_BYTES	RET_VALIDATION	OBSERVED_RUN_COUNT	VALIDATION_SCOPE	NAME	NONVOLATILE_REGISTERS
 0x004032E0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvDlg::UpdateHeroListScroll	NOT_SEPARATELY_RECORDED
 0x00403420	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvDlg::UpdateTownListScroll	NOT_SEPARATELY_RECORDED
 0x00403560	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvDlg::DrawHeroListSlot	NOT_SEPARATELY_RECORDED
@@ -17,9 +17,9 @@
 0x00412470	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00412470	NOT_SEPARATELY_RECORDED
 0x00412900	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00412900	NOT_SEPARATELY_RECORDED
 0x00412BD0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::GetMapItem	NOT_SEPARATELY_RECORDED
-0x00412C40	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DrawViewport	NOT_SEPARATELY_RECORDED
+0x00412C40	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DrawMinimap	NOT_SEPARATELY_RECORDED
 0x00413790	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DrawViewportAtCurrentPos	NOT_SEPARATELY_RECORDED
-0x00415DE0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::UpdateAnimTimerState	NOT_SEPARATELY_RECORDED
+0x00415DE0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::UpdateBottomRightInfo	NOT_SEPARATELY_RECORDED
 0x00417420	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DrawAdvMapFrame	NOT_SEPARATELY_RECORDED
 0x0041B1C0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::ForwardMsgOrInput	NOT_SEPARATELY_RECORDED
 0x0043E140	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatStack::Draw	NOT_SEPARATELY_RECORDED
@@ -134,7 +134,7 @@
 0x00480380	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager_ApplyMovementAndScroll	MATCH_OBSERVED_P2
 0x004805E0	0x1c	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_004805E0	NOT_SEPARATELY_RECORDED
 0x00493CF0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00493CF0	NOT_SEPARATELY_RECORDED
-0x00494440	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::UpdateOrShowCombatUI	NOT_SEPARATELY_RECORDED
+0x00494440	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::Draw	NOT_SEPARATELY_RECORDED
 0x00495BF0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::RedrawDirtyStacks	NOT_SEPARATELY_RECORDED
 0x004A84F0	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_004A84F0	NOT_SEPARATELY_RECORDED
 0x004ACCA0	0xc	MATCH_CORRECTED_EXPECTATION	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DispatchObjectVisit	NOT_SEPARATELY_RECORDED

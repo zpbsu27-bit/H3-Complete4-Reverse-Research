@@ -25,7 +25,7 @@
 `DrawWorld (0x0040F3F0, __thiscall, ret 0x14)` 内部包含 **9 个 `21×19` 格（`x ∈ [-1..19], y ∈ [-1..17]`）软件光栅 Pass + 四角边框绘制**，且中间穿插 `0x40F6ED..0x40F70F` 活跃英雄衔接桥：
 1. `0x00412900` 地形 → 2. `0x00411B80` 河流 → 3. `0x00411D60` 道路 → 4. `0x00412470` 底层物件/地表平铺与阴影（`ds:0x6989F4 != 0` 时跳过 Pass 2..4）→ 5. `0x00411590` 主体物件与英雄（含 `DrawActiveHeroOrBoat 0x0047F860` / 阴影 `0x0047FB40`）→ 6. `0x00411F50` 寻路箭头（受 `[AdvMgr+0x4C] != 0 && 0x6989F4 == 0` 门控）→ 7. `0x00410C00` 物件前景/遮挡叠加（调 `0x40FB30` 扫描邻格城镇 `0x22` / 船只 `0x08`）→ 8. `0x004120B0` 格网/光标叠加（读 `[AdvMgr+0x48]` u16 数组，受 `[AdvMgr+0x4C] != 0 && 0x6989F4 == 0` 门控）→ **[衔接桥 `0x40F6ED..0x40F70F`：`AdvMgr+0x1EC` 维护 + `ActiveHeroOverlay (0x0047FC80)`]** → 9. `0x00412220` 战争迷雾/顶层覆盖（`0x6989F4 == 0`）→ `0x0040F2F0` 四角边框绘制（`4 × 0x47BCF0`）。
 - **`ActiveHeroOverlay (0x0047FC80, REPLACE_VISUAL_SUBPATH, LIVE_PASS)`**：检查 `0x6989C0 != 0` 且 `0x6983F8 == 0`，以 `256×232px`（`0x100 × 0xE8`）中心视窗按 `g_MapW/g_MapH` 边界裁剪，检测活跃英雄乘船标志 `[hero+0x105] & 0x40000` 后绘制前景遮挡精灵；尾部 `0x47FF62..0x47FFD9` 含帧步进与马蹄循环音切换副作用，**严禁整体跳过**（见第 6.2 节与第 9 节安全切缝）。
-- **纯视觉子路径判定**：上述 9 个格绘制 Pass + `0x40F2F0` 边框 + `DrawMinimap (0x00412C40)` + `ActiveHeroOverlay` 像素绘制子路径（`0x47FCAD..0x47FF61`）**零游戏状态修改、零 RNG 副作用**；外层 `0x40F3F0` / `0x47FC80` 本身维持 **`REPLACE_VISUAL_SUBPATH`**。
+- **纯视觉子路径判定**：上述 9 个格绘制 Pass、`0x40F2F0` 边框及 `ActiveHeroOverlay` 的光栅子路径（`0x47FCAD..0x47FF61`）可按各自边界核对。保留外层 `0x40F3F0` / `0x47FC80` 的状态与同步。`DrawMinimap (0x00412C40)` 的条件分支 `0x00412D06 -> 0x004CA780` 可设置 AdvMgr 的 `+0x38C` 屏蔽状态，整个入口不得作为纯绘制旁路。
 
 ## 3. 移动与物件交互的“规则权威 vs 纯视觉”分界（`MoveHeroLocal 0x004805E0, ret 0x1C`）
 
@@ -36,7 +36,7 @@
   4. 回合事件队列记录：`0x0049C720` / `0x0049C900` / `0x0049CB20` / `0x0049C560` / `0x0049CD50` 向 `GameState+0x4E7AC` 向量追加回放/联机事件记录，以及坐标/格位占用提交 `0x004D76E0` / `0x004D75D0`。
   5. 坐标步进写入：`MoveHeroStep (0x00480380)` 头部 `0x4803F7`/`0x4803FA` 直接写入 `Hero->x / Hero->y`（见第 6.1 节）。
   6. 野外物件访问提交：`0x004ACCA0 (ret 0x0C)` → `VisitObjectSwitch (0x004A84F0)` → `0x004DA720` → 胜负判定 `0x005F1B10`/`0x005F1C80` → `0x004F2CE0`（M15 权威总提交口，`KEEP_NATIVE` + `OBSERVE_ONLY`）。
-- **可安全替代为 GPU 插值的纯视觉链**：`MoveHeroStep (0x00480380)` 的 `0x480481..0x4805A3` 像素步进滚屏插值、`0x0040F3F0` 的 `0x40F478..0x40F6EC` 与 `0x40F710..0x40F768` 软件光栅 Pass、`0x004ACBB0` 的 `0x4ACC2E..0x4ACC8E` DDraw 过渡特效（须保留前置 RNG 与音效）。
+- **GPU 插值只接管像素。** `0x00480380` 的滚屏区间在 `0x00480487/0x00480573` 调 `0x0040F870`，并在 `0x00480593` 调原版帧步调等待，整段跳过会一起丢失这些调用。冒险地图光栅按 DW1/DW2/HO1 分界核验，访问物件过渡保留前置 RNG 和音效。
 - **寻路缓存失效条件**：每次移动、切换英雄、开雾发现障碍或物件消失均触发 `0x004B18C0 → 0x004B1740 → 0x004B1A70 (RelaxCore)` 重算，H3HD 直接读取 `g_Pathfinder` 当前路径渲染箭头。
 
 ## 4. `H3MapItem (0x26 B)` 完整位域与 214 物件访问总表（M12/M15 双域升级至 L5/L6）
@@ -46,9 +46,11 @@
   - `0x0040FB30 (ret 0x14, LIVE_PASS)` 实为 **`AdvManager::FindAdjacentObjectOfType(x, y, z, objType, outEntries)`**（扫描 `dx∈[-1,1], dy∈[0,1]` 检查 `H3MapItem+0x1E == objType && (H3MapItem+0x0D & 0x10)`），供 Pass 7 (`0x410C00`) 查询城镇/船只遮挡。
   - 真正的战争迷雾/可见性读取口为 **`GetTileVisibilityMask (0x004F79B0, __fastcall(ecx=x, edx=y, stack z), ret 0x04)`**，直接读取 `(*(uint16_t**)0x006989F8)[(z * g_MapH + y) * g_MapW + x]`。
 - **M15 野外物件访问主分发机（`AdvManager::VisitObjectSwitch 0x004A84F0, ret 0x10, LIVE_PASS`）**：
-  - 通过间接字节索引表 `0x004AA95C`（覆盖 `objType = 2..215` 共 214 种物件）映射至 `0x004AA7E4`（94 个独立处理分支）：
-    - `Artifact(5) -> 0x4A86AD`、`PandorasBox(6) -> 0x4A8715`、`Boat(8) -> 0x4A8843`、`Dwelling4(20) -> 0x4A8D1D`、`Event(26) -> 0x4A8ED6`、`Garrison(33) -> 0x4A9172`、`MonolithIn(43) -> 0x4A9582`、`Monolith2Way(45) -> 0x4A95FE`、`Mine(53) -> 0x4A982C`、`Monster(54) -> 0x4A984F`、`Resource(79) -> 0x4A9DB2`、`Scholar(81) -> 0x4A9E00`、`SeaChest(82) -> 0x4A9E30`、`SeersHut(83) -> 0x4A9E76`、`Shipyard(87) -> 0x4A9F57`、`Shrine1..3(88..90) -> 0x4A9F8B/0x4A9FC0/0x4AA07A`、`SpellScroll(93) -> 0x4AA0E7`、`Town(98) -> 0x4AA2F1`、`TreasureChest(101) -> 0x4AA35E`、`SubGate(103) -> 0x4AA5FF`。
-  - **H3HD 状态失效挂钩**：Hook `0x004A84F0` 或 `0x004ACCA0` 返回后即可统一感知全部野外物件拾取/占领/传送/消失事件，触发地图静态物件层脏重建。
+  - `0x004A8524` 先计算 `objType - 2`，`0x004A8534` 从 `0x004AA95C` 取字节索引，`0x004A853A` 从 `0x004AA7E4` 取目标。母本 214 项共 94 个不同落点，其中 120 项落在默认分支 `0x004AA7CE`。
+    - `Artifact(5) -> 0x004A865F`、`PandorasBox(6) -> 0x004A8686`、`Boat(8) -> 0x004A8715`、`Dwelling4(20) -> 0x004A8CF6`、`Event(26) -> 0x004AA7CE`、`Garrison(33) -> 0x004A9061`、`MonolithIn(43) -> 0x004A9515`、`Monolith2Way(45) -> 0x004A9582`。
+    - `Mine(53) -> 0x004A978B`、`Monster(54) -> 0x004A97B2`、`Resource(79) -> 0x004A9D41`、`Scholar(81) -> 0x004A9DB2`、`SeaChest(82) -> 0x004A9DD9`、`SeersHut(83) -> 0x004A9E00`、`Shipyard(87) -> 0x004A9EE3`。
+    - `Shrine1(88) -> 0x004A9F22`、`Shrine2(89) -> 0x004A9F57`、`Shrine3(90) -> 0x004A9F8B`、`SpellScroll(93) -> 0x004AA09D`、`Town(98) -> 0x004AA28F`、`TreasureChest(101) -> 0x004AA314`、`SubGate(103) -> 0x004AA35E`。
+  - 仅在有真实状态提交的路径观察地图失效。命中此分派入口或默认分支不能作为物件已经变化的凭证。规则语义和其他触发路径按 MapItem 实例与调用者分别确认。
 
 ## 5. 地图物件模板数组与 Pass4/Pass5 遮挡分层规则（`0x4125C0` / `0x411780`）
 
@@ -85,7 +87,7 @@
   5. `0x40F769..0x40F822`：FPS 调试叠层门控（`BYTE [AdvMgr+0x3C]`，默认 0 直跳 `0x40F823`）。
   6. `0x40F823`：出口 `InputManager::Poll (0x004ED490)`。
   7. `0x40F833..0x40F851`：小地图/状态栏更新 (`0x553D00`) 与主界面刷新 (`0x403F20`)。
-  8. `0x40F852..0x40F865`：当 `arg5 ([ebp+0x18]) != 0` 时调用 **`0x00415DE0`（侧栏与动画时钟/控件同步，含 `timeGetTime 0x4F82E0` 与 `AdvMgr+0x398/+0x394` 状态更新）**。
+  8. `0x40F852..0x40F865`：当 `arg5 ([ebp+0x18]) != 0` 时调用 **`0x00415DE0`**。右下信息区在此按 `timeGetTime 0x4F82E0` 与 `AdvMgr+0x39C` 判断 `+0x398` 状态是否到期，再分派刷新。
 - **可消除的原生工作（必须双切缝！精确区间 `0x40F478..0x40F6EC` + `0x40F710..0x40F768`）**：
   - **切缝 DW1 (`0x40F478 -> 0x40F6ED`)**：跳过 Pass 1..8（`0x412900` / `0x411B80` / `0x411D60` / `0x412470` / `0x411590` / `0x411F50` / `0x410C00` / `0x4120B0`）。
   - **切缝 DW2 (`0x40F710 -> 0x40F769`)**：跳过 Pass 9（`0x412220` 迷雾/顶层）与 `0x40F2F0` 四角边框绘制（`4 × 0x47BCF0`）。若仅打 DW1 漏打 DW2，仍会执行 `399 × 0x412220` + 四角边框软件光栅！

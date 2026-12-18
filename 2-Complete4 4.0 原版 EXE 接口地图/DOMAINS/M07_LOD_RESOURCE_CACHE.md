@@ -33,7 +33,7 @@
 | `H3Resource::ctor` | `0x00558720` | `__thiscall` (`ret 0x8`) | 基类虚表 `0x00640FFC`；`name != NULL` 置 `refCount (+0x18) = 0`，`name == NULL` 置 `refCount = -1` | `L5` / `LIVE_PASS` |
 | `H3Resource::Deref` | `0x0055D0F0` | `__thiscall` (`ret`) | 空安全 + 有符号 `> 0` 递减 `[this+0x18]`；归零则 `0x0055EBD0` → `0x0055DCF0` → `vtable[0](1)` | `L5` / `LIVE_PASS` |
 | `H3LoadedDef::Deref` | `0x0055D1A0` | `__thiscall` (`ret`) | 归零后先遍历全部 `CSpriteFrame*` 逐项调 `vtable[1] (0x0055D0F0)`，再 `0x0055E740` → `0x0055DCF0` → `vtable[0](1)` | `L5` / `LIVE_PASS` |
-| `H3Lod::FindEntry` | `0x004FAA70` | `__thiscall` (`ret 0x4`) | 在单个 `H3Lod` 归档条目录表执行二分查找，命中写回 `+0x118 lastFoundIdx` | `L5` / `LIVE_PASS` |
+| `H3Lod::FindEntry` | `0x004FAA70` | `__thiscall` (`ret 0x4`) | 在单个归档的目录中查找。函数使用 `+0x118` 搜索结果、`+0x180` 目录指针，并在 `0x004FAAC1` 写 `+0x110` 当前条目、在 `0x004FAAD4` 写 `+0x114` 读取进度。跨归档优先级以外层 provider 选择为准。 | EXE 静态复核 |
 | `H3Lod::LoadEntry` | `0x004FAB20` | `__thiscall` (`ret 0x8`) | 读取 LOD 条目原始字节（压缩条目经 `0x00606BE0` zlib 解压） | `L5` / `LIVE_PASS` |
 
 ## 2. 8 大缓存资源加载器完整核实表（`0x0055A800..0x0055C7B0`）

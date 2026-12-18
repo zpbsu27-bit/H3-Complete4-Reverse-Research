@@ -43,14 +43,14 @@
 
 ## 4. 城镇建筑位掩码与每日/每周/每月全局刷新挂钩（全部 `LIVE_PASS`）
 
-- **城镇建筑位掩码与动画**：`Town+0x150 (u64 builtMask)` 与 `Town+0x158 (u64 displayMask)`；`Town::BuildBuilding (0x005BF210)` 按 `0x006A8BB8[id*8]` 置位并扣费（`0x6A80F8`/`0x6A82DC`）。`TownManager::DrawTownBuildings (0x005C66D0, ret 0x00, LIVE_PASS)` 与 `H3TownDlg::UpdateTownAnim (0x005C2FF0, ret 0x08, LIVE_PASS, this=H3TownDlg*)` 均为纯视觉建筑层绘制，可由 H3HD 独立高清城景替代。
+- **城镇建筑位掩码与动画**：`Town+0x150 (u64 builtMask)` 与 `Town+0x158 (u64 displayMask)`。`Town::BuildBuilding (0x005BF210)` 负责建造事务。`0x005C2FF0` 的 receiver 是建筑精灵，由 `0x005D544F` 逐项调用并传入两项标志。须保留原版帧步进、悬停和命中缓冲合同。
 - **全局日期与回合脏通知（`GameState::NewDay 0x004C7FE0, ret 0x00, LIVE_PASS`）**：
   - `GameState+0x1F63E (u16 day)`、`+0x1F640 (u16 week)`、`+0x1F642 (u16 month)`（实机结束回合由 `(M1,W1,D1)` 递增至 `(M1,W1,D2)`）。
   - 跨周/跨月自动调 `NewWeek (0x004C8780)` / `NewMonth (0x004C8F40)`；H3HD 挂载 `0x004C7FE0` 可统一刷新日期栏、资源产量、城镇建造状态与野外刷新物件缓存。
 
 ## 5. 城镇建筑动画槽位与主线程 `IdleTick` / 帧节拍等待循环
 
-- **城镇建筑定义与动画槽**：`TownManager::LoadTownVisuals (0x5C33F0)` 遍历 `0x0066CD98..0x0066CEF8`（44 × 8B 建筑位掩码表）并按 `g_FactionAllowedBuildings (0x006976F0[faction*8])` 过滤；`UpdateTownAnim (0x005C2FF0, ret 0x08, LIVE_PASS)` 接收建筑动画槽指针（`+0x04 frame`、`+0x08/+0x0C x/y`、`+0x18 TownManager*`、`+0x1C buildingId`、`+0x20 H3LoadedDef*`）逐建筑调 `CSprite::DrawGroupFrame (0x47BCF0)`。
+- **城镇建筑定义与动画槽**。`0x005C33F0` 从 `0x0066CD98` 读取建筑掩码。`BuildingSprite::Draw (0x005C2FF0, ret 0x08)` 由建筑精灵持有 `+0x04 frame`、`+0x08/+0x0C x/y`、`+0x1C buildingId`。入口只用 `+0x18` 做非零门控。镇管理器在 `0x005C3001` 从全局槽 `0x006994FC` 取得。实际绘制和命中路由见 [H3HD 开发指南](../H3HD开发指南.md)。
 - **主线程帧节拍与最小化降载（`App::IdleTick 0x004F7FB0` / `SleepWithPump 0x004F82F0 & 0x004F83C0`）**：
   - 入口置位重入守卫 `BYTE ds:0x006995B8 = 1`，执行 `PeekMessage/TranslateMessage/DispatchMessage`；单机模式（`0x0069954C == 0`）窗口最小化（`IsIconic`）时切入 `GetMessage` 阻塞释放 CPU；随后调 `Video::Tick (0x005976E0)` 并清零 `0x006995B8`。
   - **H3HD 高帧率合成关键点**：`0x004F82F0`/`0x004F83C0` 是原版全部过渡/动画的毫秒自旋等待口（轮询 `timeGetTime 0x4F82E0` + `Poll 0x4ED490`）；H3HD 在此接入 SwapChain Present 可在不破坏原版逻辑节拍的前提下实现丝滑 60/120fps 渲染。

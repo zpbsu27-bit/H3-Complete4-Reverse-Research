@@ -17,7 +17,7 @@
 
 | 入口 VA | 函数名 | 修正前误判 | 修正后分类 | 必须保留的原生行为 | 可安全消除的原生工作及实机验证切缝 |
 |---|---|---|---|---|---|
-| `0x00480380` | `AdvMgr::MoveHeroStep` (`ret 0x10`) | 误标纯视觉滚屏 | **`REPLACE_VISUAL_SUBPATH`** | `0x4803F7/FA` 修改英雄坐标、`0x480391..0x48047F` 朝向/视口/`+0x390` 状态、`0x4805A4..0x4805B4` 清理 | `0x480481 -> 0x4805A4` 软件逐帧插值重绘（保留等效节拍与 `0x4ED490` 轮询） |
+| `0x00480380` | `AdvMgr::MoveHeroStep` (`ret 0x10`) | 误标纯视觉滚屏 | **`REPLACE_VISUAL_SUBPATH`** | 坐标、朝向、视口、步进、事件轮询和清理 | 只接管已经验证的光栅调用。`0x00480481..0x004805A3` 包含两处 `0x0040F870` 调用及 `0x004F82F0` 等待，不能作为整体跳过。 |
 | `0x00494440` | `CombatMgr::UpdateOrShowUI` (`ret 0x18`) | 误标 100% 纯视觉 | **`REPLACE_VISUAL_SUBPATH`** | `0x46A4A0` 快速战斗门控、`[esi+0x53B8]=1`、`0x494A62` 输入轮询 `0x4ED490`、`0x494ACE..0x494B05` 帧节拍、`0x473290` 同步、`+0x13D30` 脏标志 | `0x4944B8..0x4945C4` 背景拷屏 + `0x4945C5 -> 0x494AA4` 11 行 CPU 光栅（须保 `0x4ED490` ≥1次）+ `0x602BD0` 呈现 |
 | `0x0047FC80` | `AdvMgr::DrawActiveHeroOverlay` (`ret 0x00`) | 误标可整体跳过 / 旧切缝 `0x47FCA5` 漏 `push ebx` | **`REPLACE_VISUAL_SUBPATH`** | `0x47FCAC push ebx`（配对 `0x47FF68 pop ebx`）+ `0x47FF62..0x47FFD9` 移动帧步进 `AdvMgr+0x200` 及马蹄/划船循环音 (`0x599E80` / `0x59A210`) | **`Seam-HO1`**: `0x47FCAD -> 0x47FF62`（7B `E9 B0 02 00 00 90 90`，实机 PASS，跳过 2 次 `CSprite::Draw 0x47C120`） |
 | `0x005FFE70` | `WinMgr::PresentRect` (`__fastcall ret 0x00`) | 误以为跳 `0x600164` 可安全复用 `0x44E250` | **`REPLACE_VISUAL_SUBPATH`** | 持久 16bpp 后备缓冲绑定（`WinMgr+0x40` 与 `0x6AAC70` `keep_buffer=1`）及最小化门控；`0x600169 pop edi` 不可裸跳 | **`Seam-PR1`**: `0x5FFEB8 -> 0x6001C7`（5B `E9 0A 03 00 00`，实机 PASS，栈严格平衡，跳过 Unlock/软件光标/Blt/Lock） |
