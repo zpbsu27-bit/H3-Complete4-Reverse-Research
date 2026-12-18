@@ -1,0 +1,234 @@
+﻿VA	OBSERVED_RET_BYTES	RET_VALIDATION	OBSERVED_RUN_COUNT	VALIDATION_SCOPE	NAME	NONVOLATILE_REGISTERS
+0x004032E0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvDlg::UpdateHeroListScroll	NOT_SEPARATELY_RECORDED
+0x00403420	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvDlg::UpdateTownListScroll	NOT_SEPARATELY_RECORDED
+0x00403560	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvDlg::DrawHeroListSlot	NOT_SEPARATELY_RECORDED
+0x00403F00	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvDlg::UpdateResourceBar	NOT_SEPARATELY_RECORDED
+0x00408770	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Map::GetMapItemXYZ	NOT_SEPARATELY_RECORDED
+0x0040F270	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::UpdateAdvMapViewport	NOT_SEPARATELY_RECORDED
+0x0040F3F0	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DrawWorld	MATCH_OBSERVED_P2
+0x0040F870	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::UpdateTileAtPos	NOT_SEPARATELY_RECORDED
+0x0040FB30	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::GetShroudMask	NOT_SEPARATELY_RECORDED
+0x00410C00	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00410C00	NOT_SEPARATELY_RECORDED
+0x00411590	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00411590	NOT_SEPARATELY_RECORDED
+0x00411B80	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00411B80	NOT_SEPARATELY_RECORDED
+0x00411D60	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00411D60	NOT_SEPARATELY_RECORDED
+0x00411F50	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00411F50	NOT_SEPARATELY_RECORDED
+0x00412220	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00412220	NOT_SEPARATELY_RECORDED
+0x00412470	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00412470	NOT_SEPARATELY_RECORDED
+0x00412900	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00412900	NOT_SEPARATELY_RECORDED
+0x00412BD0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::GetMapItem	NOT_SEPARATELY_RECORDED
+0x00412C40	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DrawViewport	NOT_SEPARATELY_RECORDED
+0x00413790	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DrawViewportAtCurrentPos	NOT_SEPARATELY_RECORDED
+0x00415DE0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::UpdateAnimTimerState	NOT_SEPARATELY_RECORDED
+0x00417420	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DrawAdvMapFrame	NOT_SEPARATELY_RECORDED
+0x0041B1C0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::ForwardMsgOrInput	NOT_SEPARATELY_RECORDED
+0x0043E140	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatStack::Draw	NOT_SEPARATELY_RECORDED
+0X004487F0	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0059EECF, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatStack::GetMagicMirrorChance	REPORTED_NV_OK_R2
+0X00448AB0	0xc	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00436651, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatStack::GetMultiHexAttackDirMask	REPORTED_NV_OK_R2
+0X00448BD0	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0041E292, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatStack::GetMinTurnsToReach	REPORTED_NV_OK_R2
+0x00448CD0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatStack::GetEffectiveSpeed	NOT_SEPARATELY_RECORDED
+0x004496A0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::HasAnyCreatures	NOT_SEPARATELY_RECORDED
+0X0044A460	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00433141, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __cdecl).	GetMoraleAffectedFactionsBitset	REPORTED_NV_OK_R2
+0X0044A4D0	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00527371, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __fastcall).	Spell_GetCreatureResistanceFactor	REPORTED_NV_OK_R2
+0X0044AAA0	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0052A162, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Army::ctor_SplitUniform	REPORTED_NV_OK_R2
+0x0044AB00	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::Clear	MATCH_OBSERVED_P2
+0X0044AB20	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00527D07, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Army::IsAllUndead	REPORTED_NV_OK_R2
+0x0044AB60	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::ClearSlot	MATCH_OBSERVED_P2
+0x0044AB80	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::HasCreature	NOT_SEPARATELY_RECORDED
+0X0044AC50	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00550C0B, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Army::HasCreatureOrEmptySlot	REPORTED_NV_OK_R2
+0x0044AC80	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::CalcAiValue	NOT_SEPARATELY_RECORDED
+0x0044ACC0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::CountUsedStacks	NOT_SEPARATELY_RECORDED
+0x0044ACE0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::AddCreature	MATCH_OBSERVED_P2
+0X0044AD60	0xc	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004DDB58, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Army::SwapSlots	REPORTED_NV_OK_R2
+0x0044ADA0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::GetTotalCreatureCount	NOT_SEPARATELY_RECORDED
+0x0044ADC0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::GetCreatureCount	NOT_SEPARATELY_RECORDED
+0x0044ADE0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	GetCreatureCountTierText	NOT_SEPARATELY_RECORDED
+0x0044AE60	0x1c	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::CalcBaseMorale	NOT_SEPARATELY_RECORDED
+0x0044B100	0x18	MATCH_CORRECTED_EXPECTATION	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::CalcStackMorale	NOT_SEPARATELY_RECORDED
+0x0044B2D0	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::CalcBaseLuck	NOT_SEPARATELY_RECORDED
+0x0044B3C0	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::CalcStackLuck	NOT_SEPARATELY_RECORDED
+0X0044B620	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004BA025, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Army::TryMergeFrom	REPORTED_NV_OK_R2
+0X0044B820	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004AB2E0, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Army::MergeStrongestFrom	REPORTED_NV_OK_R2
+0x0044C590	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Army::GetNativeTerrain	MATCH_OBSERVED_P2
+0X0044C610	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0044AF25, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	std::bitset_9_ref::operator_assign	REPORTED_NV_OK_R2
+0X0044C680	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x005159ED, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	std::bitset_9::set	REPORTED_NV_OK_R2
+0X0044C6E0	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00514BD5, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	std::bitset_9::ctor	REPORTED_NV_OK_R2
+0X0044D380	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0044CF37, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	std::bitset_19::set	REPORTED_NV_OK_R2
+0X0044D3E0	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0044CC0E, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	std::bitset_19::ctor	REPORTED_NV_OK_R2
+0X0044D4D0	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0044D077, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	std::bitset_144::test	REPORTED_NV_OK_R2
+0x0044DF70	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx16::ctor_Alloc	NOT_SEPARATELY_RECORDED
+0x0044E100	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx16::dtor	NOT_SEPARATELY_RECORDED
+0x0044E250	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Pcx16::RebindBuffer	NOT_SEPARATELY_RECORDED
+0x0044E2B0	0x2c	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx16::BlitToBuffer	NOT_SEPARATELY_RECORDED
+0x0044E3F0	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx16::CaptureFromBuffer	NOT_SEPARATELY_RECORDED
+0x0044E4C0	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx16::FillRect	NOT_SEPARATELY_RECORDED
+0x0044E5F0	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx16::DarkenRect	NOT_SEPARATELY_RECORDED
+0x0044E6A0	0x1c	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx16::TintRect	NOT_SEPARATELY_RECORDED
+0X0044E940	0x18	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0043E6A5, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Pcx16::ColorizeRectHsv	REPORTED_NV_OK_R2
+0x0044F800	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx8::ctor_FromBuffer	NOT_SEPARATELY_RECORDED
+0x0044FBA0	0x2c	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx8::BlitToBuffer16Transparent	NOT_SEPARATELY_RECORDED
+0x0044FDB0	0x20	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pcx8::DrawToPcx16	NOT_SEPARATELY_RECORDED
+0X0044FE80	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0055A13C, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Pcx8::RebuildPalette16From24	REPORTED_NV_OK_R2
+0x0044FF10	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	DlgItem::ctor	NOT_SEPARATELY_RECORDED
+0x004502D0	0x1c	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3DlgWidget_63BA94::ctor	NOT_SEPARATELY_RECORDED
+0x00450520	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	DlgPaletteWidget::ApplyPlayerPalette	NOT_SEPARATELY_RECORDED
+0x00455EF0	0x2c	MATCH_CORRECTED_EXPECTATION	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3DlgDefButton::ctor_candidate	NOT_SEPARATELY_RECORDED
+0X0045DA40	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0045D081, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	AdvStat_Briefing::ScalarDeletingDtor_45DA40	REPORTED_NV_OK_R2
+0X0045FF00	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0048A222, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	AdvStat_Briefing::ScalarDeletingDtor_45FF00	REPORTED_NV_OK_R2
+0x004610E0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Town::GetBuildingName	NOT_SEPARATELY_RECORDED
+0X00461130	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00431A8D, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __fastcall).	Town::CanCurrentPlayerAffordBuilding	REPORTED_NV_OK_R2
+0x00462A20	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::Open	NOT_SEPARATELY_RECORDED
+0x004647A0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::HitTestHex	NOT_SEPARATELY_RECORDED
+0X00467130	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004B4A91, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::IsStackOnDrawbridge	REPORTED_NV_OK_R2
+0X00467460	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004214C2, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __fastcall).	Global::Combat_IsHexInsideCastleWall	REPORTED_NV_OK_R2
+0X00467510	0xc	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00443C7E, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::HasShootingObstaclePenalty	REPORTED_NV_OK_R2
+0X00467600	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00443C9B, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::HasShootingDistancePenalty	REPORTED_NV_OK_R2
+0X00467840	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004675E5, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::HasClearLineOfSightOverWall	REPORTED_NV_OK_R2
+0X00469600	0xc	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00442983, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::HasAdjacentEnemy	REPORTED_NV_OK_R2
+0x00469670	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Combat_HexDistance	NOT_SEPARATELY_RECORDED
+0x00469750	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::RecalculateAllStacksMoraleAndLuck	NOT_SEPARATELY_RECORDED
+0X00469880	0x24	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00465C3E, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __fastcall).	Global::Combat_CalcShootAngleAndOffset	REPORTED_NV_OK_R2
+0x00469A10	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::IsHexBlockedForMovement	NOT_SEPARATELY_RECORDED
+0x00469DC0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::IsHexInMoat	NOT_SEPARATELY_RECORDED
+0X0046AD80	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0046A7BB, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	StdTree_Int_EraseSubtree	REPORTED_NV_OK_R2
+0X0046AE00	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0046A053, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	StdTree_Int_IterInc	REPORTED_NV_OK_R2
+0X0046B1A0	0xc	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00516D00, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __stdcall/__thiscall).	StdVector_Obstacle24_CopyRange	REPORTED_NV_OK_R2
+0X0046B1E0	0xc	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00516D96, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __stdcall/__thiscall).	StdVector_Obstacle24_FillN	REPORTED_NV_OK_R2
+0X004734F0	0xc	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0055C1B7, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	std::string::find	REPORTED_NV_OK_R2
+0X00474040	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x005A3086, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::TickAnimations	REPORTED_NV_OK_R2
+0x00474BF0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::IsStackAutoControlled	NOT_SEPARATELY_RECORDED
+0X004763F0	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004B2E58, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::IsHexOutsideTacticsZone	REPORTED_NV_OK_R2
+0X00476440	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00445F4D, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::IsSiegeWallIntact	REPORTED_NV_OK_R2
+0X0047A380	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00476E34, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CombatManager::ShowSiegeTowerInfoPopup	REPORTED_NV_OK_R2
+0X0047A670	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0055A049, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	PtrVector::ReadFirstElement	REPORTED_NV_OK_R2
+0x0047B120	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Creature::HasUpgrade	NOT_SEPARATELY_RECORDED
+0X0047B180	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x00550A54, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __fastcall).	Creature::IsWarMachine	REPORTED_NV_OK_R2
+0x0047B1A0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Creature::GetUpgradedType	NOT_SEPARATELY_RECORDED
+0x0047B920	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3LoadedDef::ctor	NOT_SEPARATELY_RECORDED
+0x0047BA40	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::dtor	MATCH_OBSERVED_P2
+0x0047BCC0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::GetPalette16Colors	NOT_SEPARATELY_RECORDED
+0x0047BCD0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::ColorCyclePalette	MATCH_OBSERVED_P2
+0x0047BCF0	0x38	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawGroupFrame	NOT_SEPARATELY_RECORDED
+0x0047BD60	0x38	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawGroupFrameWithShadow	NOT_SEPARATELY_RECORDED
+0x0047BDC0	0x30	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawFrame0_Format3	NOT_SEPARATELY_RECORDED
+0x0047BE10	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawFrame0_Format3_Ex	NOT_SEPARATELY_RECORDED
+0x0047BE60	0x30	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawFrame0_ShadowOnly	NOT_SEPARATELY_RECORDED
+0x0047BEB0	0x20	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawFrame0_Full	NOT_SEPARATELY_RECORDED
+0x0047BF00	0x30	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawFrame0_Rect	NOT_SEPARATELY_RECORDED
+0x0047BF50	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawFrame0_Format02	NOT_SEPARATELY_RECORDED
+0x0047BFF0	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawFrame0_Format23Shadow_Offset	NOT_SEPARATELY_RECORDED
+0x0047C080	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawGroupFrame_Format3	NOT_SEPARATELY_RECORDED
+0x0047C0D0	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawGroupFrame_ShadowOnly	MATCH_OBSERVED_P2
+0x0047C120	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSprite::DrawGroupFrame_Format3Clipped	MATCH_OBSERVED_P2
+0X0047C170	0x38	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004954E6, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	CSprite::DrawGroupFrame_Translucent	REPORTED_NV_OK_R2
+0x0047C570	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSpriteFrame::DrawFormat1	NOT_SEPARATELY_RECORDED
+0x0047C9E0	0x38	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSpriteFrame::DrawFormat1WithShadow	NOT_SEPARATELY_RECORDED
+0x0047D0A0	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSpriteFrame::DrawFormat3	NOT_SEPARATELY_RECORDED
+0x0047D4F0	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSpriteFrame::DrawFormat3ClippedShadow	NOT_SEPARATELY_RECORDED
+0x0047D930	0x30	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSpriteFrame::DrawShadowOnly	NOT_SEPARATELY_RECORDED
+0x0047DD40	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSpriteFrame::DrawFormat02	NOT_SEPARATELY_RECORDED
+0x0047E820	0x34	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CSpriteFrame::DrawFormat23WithShadow	NOT_SEPARATELY_RECORDED
+0x0047F860	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvMgr::DrawActiveHeroOrBoat	NOT_SEPARATELY_RECORDED
+0x0047FB40	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvMgr::DrawActiveHeroOrBoatShadow	NOT_SEPARATELY_RECORDED
+0x0047FC80	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager_DrawActiveHeroOverlay	MATCH_OBSERVED_P2
+0x00480380	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager_ApplyMovementAndScroll	MATCH_OBSERVED_P2
+0x004805E0	0x1c	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_004805E0	NOT_SEPARATELY_RECORDED
+0x00493CF0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00493CF0	NOT_SEPARATELY_RECORDED
+0x00494440	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::UpdateOrShowCombatUI	NOT_SEPARATELY_RECORDED
+0x00495BF0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	CombatManager::RedrawDirtyStacks	NOT_SEPARATELY_RECORDED
+0x004A84F0	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_004A84F0	NOT_SEPARATELY_RECORDED
+0x004ACCA0	0xc	MATCH_CORRECTED_EXPECTATION	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	AdvManager::DispatchObjectVisit	NOT_SEPARATELY_RECORDED
+0x004B0B20	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Executive::AddManager	NOT_SEPARATELY_RECORDED
+0x004B0BF0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Executive::RemoveManager	NOT_SEPARATELY_RECORDED
+0x004B0C70	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_004B0C70	NOT_SEPARATELY_RECORDED
+0x004B1A70	0x20	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Pathfinder::RelaxAdvMapStep	NOT_SEPARATELY_RECORDED
+0x004B5070	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Font::ctor	NOT_SEPARATELY_RECORDED
+0x004B51A0	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_004B51A0	NOT_SEPARATELY_RECORDED
+0x004B5260	0x2c	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_004B5260	NOT_SEPARATELY_RECORDED
+0x004B5490	0x24	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Font::DrawText	NOT_SEPARATELY_RECORDED
+0x004B5820	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Font::MeasureWrappedTextLines	NOT_SEPARATELY_RECORDED
+0X004B5920	0x4	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004514BD, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	H3Font::MeasureLineWidth	REPORTED_NV_OK_R2
+0x004B5990	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Font::MeasureMaxLineWidth	NOT_SEPARATELY_RECORDED
+0x004BACB0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Player::HasArtifact	NOT_SEPARATELY_RECORDED
+0x004BAD80	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Player::IsHumanAndActive	NOT_SEPARATELY_RECORDED
+0x004BADA0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Player::IsActive	NOT_SEPARATELY_RECORDED
+0X004BADB0	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0040766F, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	Player::GetDisplayName	REPORTED_NV_OK_R2
+0x004BB870	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	GameState::FindTownAtCoords	NOT_SEPARATELY_RECORDED
+0x004BEEA0	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	GameState::SaveGameToFile	NOT_SEPARATELY_RECORDED
+0x004C7FE0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	GameState::NewDay	NOT_SEPARATELY_RECORDED
+0x004CE940	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	GameState::IsPlayerActive	NOT_SEPARATELY_RECORDED
+0x004CE9B0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	GameState::GetCurrentPlayer	NOT_SEPARATELY_RECORDED
+0x004CEA20	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	GameState::GetCurrentPlayerIndex	NOT_SEPARATELY_RECORDED
+0x004EC590	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	InputManager::PopEvent	NOT_SEPARATELY_RECORDED
+0x004EC640	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_004EC640	NOT_SEPARATELY_RECORDED
+0x004ECC00	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	InputManager::PushMouseMoveEvent	NOT_SEPARATELY_RECORDED
+0x004ED490	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	WindowManager::PollInputAndTickAnim	NOT_SEPARATELY_RECORDED
+0x004F7C00	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	WndProc_Main	NOT_SEPARATELY_RECORDED
+0x004FAA70	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Lod::FindEntry	NOT_SEPARATELY_RECORDED
+0x004FAB20	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Lod::LoadEntry	NOT_SEPARATELY_RECORDED
+0x0050B230	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	RNG::RandRange	NOT_SEPARATELY_RECORDED
+0x0050C5F0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	RNG::Seed	NOT_SEPARATELY_RECORDED
+0x0050CCA0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	MouseManager::SetCursor	NOT_SEPARATELY_RECORDED
+0x0050D500	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	MouseManager::GetClientCursorPos	NOT_SEPARATELY_RECORDED
+0x0050D540	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	MouseManager::HideCursor	NOT_SEPARATELY_RECORDED
+0x0050D5B0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	MouseManager::ShowCursor	NOT_SEPARATELY_RECORDED
+0x00522950	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_00522950	NOT_SEPARATELY_RECORDED
+0x00525E80	0x4	OBSERVED_MATCH	2	R1 live + R2 report re-verified (ret_site=0x00408BDD, EXE direct call verified; raw R2 sweep log not retained). Stack cleanup only; not full replacement equivalence.	AI_RunTurn_candidate	REPORTED_NV_OK_R2
+0x00558720	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3Resource::ctor	NOT_SEPARATELY_RECORDED
+0x00558BA0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	ResourceBar::ctor	NOT_SEPARATELY_RECORDED
+0x00558F20	0x8	MATCH_CORRECTED_EXPECTATION	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	ResourceBar::Update	NOT_SEPARATELY_RECORDED
+0x0055A800	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Resource_LoadPcx8	NOT_SEPARATELY_RECORDED
+0x0055BB00	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Resource_LoadFont	NOT_SEPARATELY_RECORDED
+0x0055BDD0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Resource_LoadTextFile	MATCH_OBSERVED_P2
+0x0055C0A0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Resource_LoadTextTable	NOT_SEPARATELY_RECORDED
+0x0055C720	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Resource_LoadWav	NOT_SEPARATELY_RECORDED
+0x0055C7B0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Resource_GetSprite	NOT_SEPARATELY_RECORDED
+0x0055D0F0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Resource::Release	NOT_SEPARATELY_RECORDED
+0x0055D1A0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	VObj_63D6B0::VFunc1_InitOrShow_55D1A0	NOT_SEPARATELY_RECORDED
+0x0055DBC0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	ResourceTree::Insert	NOT_SEPARATELY_RECORDED
+0x0055DCF0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_0055DCF0	NOT_SEPARATELY_RECORDED
+0x0055E330	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	ResourceTree::Find	NOT_SEPARATELY_RECORDED
+0x005979D0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Video::SmackToBufferRect	NOT_SEPARATELY_RECORDED
+0x005BAC50	0x4	MATCH_CORRECTED_EXPECTATION	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3DlgTextPcx::Draw	NOT_SEPARATELY_RECORDED
+0x005C2FF0	0x8	MATCH_CORRECTED_EXPECTATION	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Town_UpdateAnimation_candidate	NOT_SEPARATELY_RECORDED
+0x005C63C0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	VObj_643720::VFunc0_Dtor_5C63C0	NOT_SEPARATELY_RECORDED
+0x005C66D0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	TownManager::DrawTownBuildings	NOT_SEPARATELY_RECORDED
+0x005C71B0	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	VObj_643720::VFunc1_InitOrShow_5C71B0	NOT_SEPARATELY_RECORDED
+0x005D3240	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	VObj_643720::VFunc2_ProcOrHide_5D3240	NOT_SEPARATELY_RECORDED
+0x005D5410	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	TownManager::DrawTownScene	NOT_SEPARATELY_RECORDED
+0x005FE340	0x18	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3DlgItem::ctor_Bounds	NOT_SEPARATELY_RECORDED
+0x005FE410	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3DlgItem::ctor_Default	NOT_SEPARATELY_RECORDED
+0x005FE4F0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3DlgItem::Proc	NOT_SEPARATELY_RECORDED
+0x005FE7C0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3DlgItem::SendCommand	NOT_SEPARATELY_RECORDED
+0x005FE9F0	0x14	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::ctor	NOT_SEPARATELY_RECORDED
+0x005FEAE0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::Show	NOT_SEPARATELY_RECORDED
+0x005FEC60	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::Hide	NOT_SEPARATELY_RECORDED
+0x005FECB0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::AddItem	NOT_SEPARATELY_RECORDED
+0x005FED60	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::RemoveItem	NOT_SEPARATELY_RECORDED
+0x005FEDE0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::ProcFocusedItem	NOT_SEPARATELY_RECORDED
+0x005FEE40	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::DispatchMsg	NOT_SEPARATELY_RECORDED
+0x005FEED0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::EnableItemFlags	NOT_SEPARATELY_RECORDED
+0x005FEF60	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::DisableItemFlags	NOT_SEPARATELY_RECORDED
+0x005FEFF0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::GetItemById	MATCH_OBSERVED_P2
+0x005FF020	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::Redraw	MATCH_OBSERVED_P2
+0x005FF100	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_005FF100	MATCH_OBSERVED_P2
+0x005FF1C0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_005FF1C0	MATCH_OBSERVED_P2
+0x005FF3B0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::GetItemIdAtPoint	NOT_SEPARATELY_RECORDED
+0x005FF460	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::Run	NOT_SEPARATELY_RECORDED
+0x005FF490	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::SetFocusItem	NOT_SEPARATELY_RECORDED
+0X005FF570	0x0	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004571E4, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	H3BaseDlg::AttachOwnedItems	REPORTED_NV_OK_R2
+0x005FF5B0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::SetDisabledRefCount	NOT_SEPARATELY_RECORDED
+0x005FFE20	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	sub_005FFE20	NOT_SEPARATELY_RECORDED
+0x005FFE70	0x0	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	PresentRect	MATCH_OBSERVED_P2
+0x006001D0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	DDraw::FlipOrBlitPrimary	NOT_SEPARATELY_RECORDED
+0x00602360	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::CallVtable08	NOT_SEPARATELY_RECORDED
+0x00602370	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3BaseDlg::SendMsg4	NOT_SEPARATELY_RECORDED
+0x006023B0	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3WindowManager::AddDialog	NOT_SEPARATELY_RECORDED
+0x006024A0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3WindowManager::RemoveDialog	NOT_SEPARATELY_RECORDED
+0x00602520	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3WindowManager::ShowDialogModal	NOT_SEPARATELY_RECORDED
+0x00602BD0	0x10	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3WindowManager::UpdateScreen	NOT_SEPARATELY_RECORDED
+0x00602C50	0xc	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3WindowManager::SetDrawModeOrFade	NOT_SEPARATELY_RECORDED
+0X00602CC0	0x10	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x004A4D69, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __thiscall).	HeroWindowManager::CaptureTransitionSnapshot	REPORTED_NV_OK_R2
+0x006032E0	0x4	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	H3WindowManager::FadeScreen	NOT_SEPARATELY_RECORDED
+0X006042A0	0x8	REPORTED_LIVE_R2_EXE_CALL_VERIFIED	1	R2 summary report live pass (ret_site=0x0044FA57, EXE direct call & ret cleanup verified; raw R2 sweep log not retained; __stdcall).	PcxFile::ReadHeader	REPORTED_NV_OK_R2
+0x00606BE0	0x8	OBSERVED_MATCH	1	Dynamic stack cleanup observation; not complete ABI or replacement equivalence.	Zlib::UncompressWrapper	NOT_SEPARATELY_RECORDED
